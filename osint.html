@@ -117,6 +117,85 @@
             box-shadow: 0 4px 20px rgba(30, 64, 175, 0.4);
         }
 
+        .engine-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+        }
+
+        .engine-label {
+            font-size: 0.82em;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .engine-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .engine-pill {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .engine-pill:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            color: #fff;
+        }
+
+        .engine-pill.active {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 2px 14px rgba(37, 99, 235, 0.45);
+        }
+
+        .badge-maigret {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+
+        .recon-meta {
+            margin-top: 8px;
+            font-size: 0.78em;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .recon-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .recon-tag {
+            font-size: 0.7em;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.65);
+        }
+
         .search-controls {
             display: flex;
             gap: 12px;
@@ -342,7 +421,86 @@
                 font-size: 2.5em;
             }
 
-            .search-controls {
+            .engine-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+        }
+
+        .engine-label {
+            font-size: 0.82em;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .engine-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .engine-pill {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .engine-pill:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            color: #fff;
+        }
+
+        .engine-pill.active {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 2px 14px rgba(37, 99, 235, 0.45);
+        }
+
+        .badge-maigret {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+
+        .recon-meta {
+            margin-top: 8px;
+            font-size: 0.78em;
+            color: rgba(255, 255, 255, 0.65);
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        .recon-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .recon-tag {
+            font-size: 0.7em;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .search-controls {
                 flex-direction: column;
             }
 
@@ -375,15 +533,24 @@
             <button class="tab-btn" data-type="email" onclick="setMode('email')">📧 Email</button>
         </div>
 
+        <div id="engineBar" class="engine-bar">
+            <span class="engine-label">Scan Engine</span>
+            <div class="engine-pills">
+                <button type="button" class="engine-pill active" data-engine="maigret" onclick="setEngine('maigret')">🕵️ Maigret</button>
+                <button type="button" class="engine-pill" data-engine="social-analyzer" onclick="setEngine('social-analyzer')">🌐 Social Analyzer</button>
+                <button type="button" class="engine-pill" data-engine="both" onclick="setEngine('both')">⚡ Both</button>
+            </div>
+        </div>
+
         <div class="search-controls">
             <div class="search-input-wrapper">
                 <input type="text" id="searchInput" class="search-input" placeholder="e.g. johndoe (Exact username)">
             </div>
 
             <select id="depthSelector" class="depth-select">
-                <option value="100" style="background: #111;">Top 100 Sites</option>
-                <option value="500" style="background: #111;">Top 500 Sites</option>
-                <option value="1000" style="background: #111;">All 1000 Sites</option>
+                <option value="50" style="background: #111;">Top 50 Sites</option>
+                <option value="100" style="background: #111;" selected>Top 100 Sites</option>
+                <option value="200" style="background: #111;">Top 200 Sites</option>
             </select>
 
             <button class="search-btn" id="runBtn" onclick="runHybridAnalysis()">Start Scan</button>
@@ -408,7 +575,50 @@
 
     <script>
         const API_URL = 'https://yepzhi-tools.hf.space';
+        const USERNAME_RE = /^[a-zA-Z0-9._-]{2,64}$/;
+        const PRIORITY_SITES = ['instagram', 'facebook', 'twitter', 'x.com', 'linkedin', 'github', 'tiktok', 'youtube', 'pinterest', 'reddit', 'tinder', 'bumble', 'discord', 'telegram', 'whatsapp'];
+
         let currentMode = 'username';
+        let currentEngine = 'maigret';
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function updateDepthOptions() {
+            const depth = document.getElementById('depthSelector');
+            if (currentEngine === 'social-analyzer') {
+                depth.innerHTML = `
+                    <option value="100" style="background: #111;">Top 100 Sites</option>
+                    <option value="500" style="background: #111;">Top 500 Sites</option>
+                    <option value="1000" style="background: #111;">All 1000 Sites</option>
+                `;
+            } else if (currentEngine === 'maigret') {
+                depth.innerHTML = `
+                    <option value="50" style="background: #111;">Top 50 Sites</option>
+                    <option value="100" style="background: #111;" selected>Top 100 Sites</option>
+                    <option value="200" style="background: #111;">Top 200 Sites</option>
+                `;
+            } else {
+                depth.innerHTML = `
+                    <option value="100" style="background: #111;" selected>Top 100 Sites</option>
+                    <option value="200" style="background: #111;">Top 200 Sites</option>
+                `;
+            }
+        }
+
+        function setEngine(engine) {
+            currentEngine = engine;
+            document.querySelectorAll('.engine-pill').forEach(b => b.classList.remove('active'));
+            const activePill = document.querySelector(`[data-engine="${engine}"]`);
+            if (activePill) activePill.classList.add('active');
+            updateDepthOptions();
+        }
 
         function setMode(mode) {
             currentMode = mode;
@@ -417,13 +627,16 @@
 
             const input = document.getElementById('searchInput');
             const depth = document.getElementById('depthSelector');
+            const engineBar = document.getElementById('engineBar');
 
             if (mode === 'username') {
                 input.placeholder = "e.g. johndoe (Exact username)";
                 depth.style.display = 'block';
+                engineBar.style.display = 'flex';
             } else if (mode === 'email') {
                 input.placeholder = "e.g. user@example.com";
-                depth.style.display = 'none'; // Email usually doesn't need depth selector for this
+                depth.style.display = 'none';
+                engineBar.style.display = 'none';
             }
 
             // Clear current results
@@ -460,10 +673,19 @@
 
             // 2. Start Backend Scan
             if (currentMode === 'username') {
-                try {
-                    await runBackendScan(query, grid);
-                } catch (e) {
-                    log(`Backend Error: ${e.message}. Using manual tools only.`, 'error');
+                if (currentEngine === 'maigret' || currentEngine === 'both') {
+                    try {
+                        await runMaigretScan(query, grid);
+                    } catch (e) {
+                        log(`Maigret Error: ${e.message}`, 'error');
+                    }
+                }
+                if (currentEngine === 'social-analyzer' || currentEngine === 'both') {
+                    try {
+                        await runSocialAnalyzerScan(query, grid);
+                    } catch (e) {
+                        log(`Social Analyzer Error: ${e.message}. Using available results/manual tools.`, 'error');
+                    }
                 }
             } else {
                 log("Automated scan only available for Usernames currently. Use verification tools below.", 'info');
@@ -473,14 +695,75 @@
             btn.innerText = "Start Scan";
         }
 
-        async function runBackendScan(query, grid) {
-            const depth = document.getElementById('depthSelector').value;
+        async function runMaigretScan(query, grid) {
+            if (!USERNAME_RE.test(query)) {
+                throw new Error("Invalid username format (use 2-64 chars: letters, numbers, '.', '_' or '-').");
+            }
+
+            const depth = Math.min(250, Math.max(10, parseInt(document.getElementById('depthSelector').value, 10) || 100));
+            log(`[Maigret] Scanning public profiles for "${query}" (Top ${depth} sites)...`);
+
+            const res = await fetch(`${API_URL}/api/maigret/search`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: query,
+                    top_sites: depth,
+                    parse_metadata: true
+                })
+            });
+
+            if (res.status === 404) {
+                throw new Error("Maigret endpoint not deployed on Space yet (404). Try Social Analyzer or wait for Space rebuild.");
+            }
+
+            let data = null;
+            try {
+                data = await res.json();
+            } catch (_) {
+                throw new Error(`Unexpected response (${res.status})`);
+            }
+
+            if (!res.ok) {
+                throw new Error(data.error || `Maigret request failed (${res.status})`);
+            }
+
+            const results = Array.isArray(data.results) ? data.results.slice() : [];
+
+            results.sort((a, b) => {
+                const linkA = (a.url || '').toLowerCase();
+                const linkB = (b.url || '').toLowerCase();
+                const idxA = PRIORITY_SITES.findIndex(p => linkA.includes(p));
+                const idxB = PRIORITY_SITES.findIndex(p => linkB.includes(p));
+                if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+                if (idxA !== -1) return -1;
+                if (idxB !== -1) return 1;
+                return (a.rank || 9999999) - (b.rank || 9999999);
+            });
+
+            const truncNote = data.truncated ? ' (partial: global timeout reached)' : '';
+            log(`[Maigret v${data.version || '?'}] Found ${results.length} claimed profiles in ${data.elapsed_seconds ?? '?'}s (${data.sites_checked ?? depth} sites checked)${truncNote}.`, 'success');
+
+            if (results.length > 0) {
+                addSeparator(grid, `🕵️ Maigret Matches (${results.length})`);
+                results.forEach(r => addMaigretResultCard(grid, r));
+            } else {
+                addSeparator(grid, `🕵️ Maigret Matches (0)`);
+                const empty = document.createElement('div');
+                empty.style.cssText = 'grid-column:1/-1; text-align:center; padding:16px; color:#fff; opacity:0.5;';
+                empty.textContent = 'No claimed profiles found by Maigret in this scope.';
+                grid.appendChild(empty);
+            }
+        }
+
+        async function runSocialAnalyzerScan(query, grid) {
+            const depth = parseInt(document.getElementById('depthSelector').value, 10) || 100;
             const uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
                 var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
                 return v.toString(16);
             });
 
-            log(`Connecting to scan engine (${depth} sites)...`);
+            log(`[Social Analyzer] Connecting to scan engine (${depth} sites)...`);
 
             // Fetch Settings to get site list
             const settingsRes = await fetch(`${API_URL}/get_settings`);
@@ -506,7 +789,7 @@
                 })
             });
 
-            log(`Scope set. Launching scan for "${query}"...`);
+            log(`[Social Analyzer] Scope set. Launching scan for "${query}"...`);
 
             // Execute
             const res = await fetch(`${API_URL}/analyze_string`, {
@@ -529,47 +812,46 @@
             });
 
             // SORTING LOGIC (Major Sites First)
-            const priorityList = ['instagram', 'facebook', 'twitter', 'x.com', 'linkedin', 'github', 'tiktok', 'youtube', 'pinterest', 'reddit', 'tinder', 'bumble', 'discord', 'telegram', 'whatsapp'];
-
             validResults.sort((a, b) => {
                 const linkA = (a.url || a.link || '').toLowerCase();
                 const linkB = (b.url || b.link || '').toLowerCase();
 
-                const idxA = priorityList.findIndex(p => linkA.includes(p));
-                const idxB = priorityList.findIndex(p => linkB.includes(p));
+                const idxA = PRIORITY_SITES.findIndex(p => linkA.includes(p));
+                const idxB = PRIORITY_SITES.findIndex(p => linkB.includes(p));
 
-                // If both are priority sites, sort by priority order
                 if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-                // If A is priority, it goes first
                 if (idxA !== -1) return -1;
-                // If B is priority, it goes first
                 if (idxB !== -1) return 1;
 
-                return 0; // Keep original order for others
+                return 0;
             });
 
-            log(`Scan Complete: ${validResults.length} high-confidence matches found.`);
+            log(`[Social Analyzer] Complete: ${validResults.length} high-confidence matches found.`, 'success');
 
             if (validResults.length > 0) {
-                addSeparator(grid, `✅ Verified Signals (High Confidence)`);
+                addSeparator(grid, `✅ Social Analyzer — Verified Signals (${validResults.length})`);
                 validResults.forEach(r => addResultCard(grid, r, 'verified'));
             } else {
-                log("No 100% matches found. Try Manual Tools.", 'info');
-                grid.innerHTML += `<div style="grid-column:1/-1; text-align:center; padding:20px; color:#fff; opacity:0.5;">No high-confidence automated matches. Use manual tools above.</div>`;
+                log("[Social Analyzer] No 90%+ matches found. Try Manual Tools.", 'info');
+                const empty = document.createElement('div');
+                empty.style.cssText = 'grid-column:1/-1; text-align:center; padding:20px; color:#fff; opacity:0.5;';
+                empty.textContent = 'No high-confidence Social Analyzer matches. Use manual tools above.';
+                grid.appendChild(empty);
             }
         }
 
         function renderManualSection(q, container) {
             addSeparator(container, `⚡ Active Recon Tools (Manual Verify)`);
+            const encoded = encodeURIComponent(q);
 
             if (currentMode === 'username') {
-                addCard(container, "Google Dorks", "Advanced Search", `https://www.google.com/search?q=site:instagram.comOr+site:twitter.com+OR+site:facebook.com+OR+site:linkedin.com+"${q}"`, 'manual');
-                addCard(container, "WhatsMyName.app", "Deep Check", `https://whatsmyname.app/?q=${q}`, 'manual');
+                addCard(container, "Google Dorks", "Advanced Search", `https://www.google.com/search?q=site:instagram.com+OR+site:twitter.com+OR+site:facebook.com+OR+site:linkedin.com+"${encoded}"`, 'manual');
+                addCard(container, "WhatsMyName.app", "Deep Check", `https://whatsmyname.app/?q=${encoded}`, 'manual');
                 addCard(container, "Epieos Email", "If you find an email", `https://epieos.com/`, 'manual');
             } else {
-                addCard(container, "Epieos", "Deep Email Scan", `https://epieos.com/?q=${q}`, 'manual');
-                addCard(container, "HaveIBeenPwned", "Breach Check", `https://haveibeenpwned.com/account/${q}`, 'manual');
-                addCard(container, "Google Search", "Public Mentions", `https://www.google.com/search?q="${q}"`, 'manual');
+                addCard(container, "Epieos", "Deep Email Scan", `https://epieos.com/?q=${encoded}`, 'manual');
+                addCard(container, "HaveIBeenPwned", "Breach Check", `https://haveibeenpwned.com/account/${encoded}`, 'manual');
+                addCard(container, "Google Search", "Public Mentions", `https://www.google.com/search?q="${encoded}"`, 'manual');
             }
         }
 
@@ -585,16 +867,57 @@
             a.className = 'recon-card';
             a.href = link;
             a.target = '_blank';
+            a.rel = 'noopener noreferrer';
 
             let badgeClass = type === 'verified' ? 'badge-verified' : (type === 'manual' ? 'badge-manual' : 'badge-unverified');
             let badgeText = type.toUpperCase();
 
             a.innerHTML = `
                 <div class="recon-title">
-                    ${title} 
-                    <span class="badge ${badgeClass}">${badgeText}</span>
+                    ${escapeHtml(title)}
+                    <span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>
                 </div>
-                <div class="recon-desc">${desc}</div>
+                <div class="recon-desc">${escapeHtml(desc)}</div>
+            `;
+            container.appendChild(a);
+        }
+
+        function addMaigretResultCard(container, r) {
+            const link = r.url || '#';
+            const siteName = r.site || 'Site';
+            const meta = r.metadata || {};
+            const tags = Array.isArray(r.tags) ? r.tags : [];
+
+            const metaParts = [];
+            if (meta.fullname || meta.name) metaParts.push(meta.fullname || meta.name);
+            if (meta.location || meta.country) metaParts.push(meta.location || meta.country);
+            if (meta.bio) metaParts.push(meta.bio);
+
+            const metaHtml = metaParts.length
+                ? `<div class="recon-meta">${escapeHtml(metaParts.join(' · '))}</div>`
+                : '';
+
+            const tagsHtml = tags.length
+                ? `<div class="recon-tags">${tags.map(t => `<span class="recon-tag">${escapeHtml(t)}</span>`).join('')}</div>`
+                : '';
+
+            const a = document.createElement('a');
+            a.className = 'recon-card';
+            a.href = link;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+
+            a.innerHTML = `
+                <div class="recon-title">
+                    <span>${escapeHtml(siteName)}</span>
+                    <span class="badge badge-maigret">MAIGRET</span>
+                </div>
+                <div class="recon-desc" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>Public Profile Claimed</span>
+                    <span style="color:#34d399; font-weight:bold; font-size:0.9em;">Open ↗</span>
+                </div>
+                ${metaHtml}
+                ${tagsHtml}
             `;
             container.appendChild(a);
         }
@@ -608,10 +931,8 @@
                 siteName = r.site || 'Site';
             }
 
-            // Use Cleaned Rate
             const confidence = r.cleanRate || 0;
 
-            // Re-labeling to avoid confusion
             let badgeColor = 'badge-verified';
             let badgeText = 'HIGH SIGNAL';
 
@@ -624,10 +945,11 @@
             a.className = 'recon-card';
             a.href = link;
             a.target = '_blank';
+            a.rel = 'noopener noreferrer';
 
             a.innerHTML = `
                 <div class="recon-title">
-                    ${siteName} 
+                    <span>${escapeHtml(siteName)}</span>
                     <span class="badge ${badgeColor}">${badgeText}</span>
                 </div>
                 <div class="recon-desc" style="display:flex; justify-content:space-between; align-items:center;">
