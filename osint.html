@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSINT Social Analyzer | Yepzhi</title>
+    <title>OSINT Maigret Analyzer | Yepzhi</title>
     <script>window.NEOSYS_SITE_ID = "socialapp";</script>
     <script src="https://yepzhi.com/visitors/tracker.js" defer></script>
     <style>
@@ -117,57 +117,6 @@
             box-shadow: 0 4px 20px rgba(30, 64, 175, 0.4);
         }
 
-        .engine-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-            padding: 10px 14px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 20px;
-        }
-
-        .engine-label {
-            font-size: 0.82em;
-            color: rgba(255, 255, 255, 0.6);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-
-        .engine-pills {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .engine-pill {
-            padding: 8px 16px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.04);
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.85em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .engine-pill:hover {
-            border-color: rgba(59, 130, 246, 0.5);
-            color: #fff;
-        }
-
-        .engine-pill.active {
-            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-            border-color: transparent;
-            color: #fff;
-            box-shadow: 0 2px 14px rgba(37, 99, 235, 0.45);
-        }
-
         .badge-maigret {
             background: rgba(16, 185, 129, 0.2);
             color: #34d399;
@@ -205,7 +154,7 @@
 
         .search-input-wrapper {
             flex: 1;
-            min-width: 250px;
+            min-width: 220px;
             position: relative;
         }
 
@@ -230,17 +179,17 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             color: white;
             border-radius: 28px;
-            padding: 0 24px;
+            padding: 0 22px;
             outline: none;
             appearance: none;
             cursor: pointer;
-            min-width: 140px;
+            min-width: 180px;
             height: 56px;
-            /* Match input height */
+            font-size: 0.95em;
         }
 
         .search-btn {
-            padding: 18px 40px;
+            padding: 18px 32px;
             background: linear-gradient(135deg, #1d4ed8 0%, #172554 100%);
             border: none;
             border-radius: 28px;
@@ -262,6 +211,82 @@
             cursor: wait;
         }
 
+        .stop-btn {
+            padding: 10px 20px;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            border-radius: 999px;
+            color: #fca5a5;
+            font-weight: 700;
+            font-size: 0.85em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .stop-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+            color: #fff;
+        }
+
+        .stop-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* --- Progress Panel --- */
+        .progress-panel {
+            display: none;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .progress-status {
+            font-size: 0.92em;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .progress-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.82em;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 10px;
+        }
+
+        .progress-stats strong {
+            color: #34d399;
+        }
+
+        .progress-bar-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #0ea5e9 0%, #34d399 100%);
+            transition: width 0.35s ease;
+        }
+
         /* --- Analysis Output --- */
         .log-window {
             background: #000;
@@ -271,7 +296,7 @@
             font-family: 'Courier New', monospace;
             font-size: 0.85em;
             color: #0f0;
-            height: 120px;
+            height: 130px;
             overflow-y: auto;
             margin-bottom: 24px;
             display: none;
@@ -280,7 +305,7 @@
 
         .log-line {
             margin-bottom: 4px;
-            opacity: 0.8;
+            opacity: 0.85;
         }
 
         .log-line.error {
@@ -291,12 +316,16 @@
             color: #2ed573;
         }
 
+        .log-line.warn {
+            color: #facc15;
+        }
+
         /* --- Results Grid --- */
         .results-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 16px;
-            margin-top: 20px;
+            margin-top: 12px;
         }
 
         .recon-card {
@@ -325,6 +354,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
         }
 
         .recon-desc {
@@ -339,11 +369,7 @@
             text-transform: uppercase;
             font-weight: 800;
             letter-spacing: 0.5px;
-        }
-
-        .badge-verified {
-            background: rgba(34, 197, 94, 0.2);
-            color: #4ade80;
+            flex-shrink: 0;
         }
 
         .badge-manual {
@@ -351,19 +377,14 @@
             color: #60a5fa;
         }
 
-        .badge-unverified {
-            background: rgba(234, 179, 8, 0.2);
-            color: #facc15;
-        }
-
         .section-separator {
             grid-column: 1 / -1;
-            margin-top: 30px;
-            margin-bottom: 10px;
+            margin-top: 26px;
+            margin-bottom: 8px;
             font-size: 0.9em;
             text-transform: uppercase;
             letter-spacing: 2px;
-            color: rgba(255, 255, 255, 0.4);
+            color: rgba(255, 255, 255, 0.45);
             font-weight: 700;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding-bottom: 8px;
@@ -421,86 +442,7 @@
                 font-size: 2.5em;
             }
 
-            .engine-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-            padding: 10px 14px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 20px;
-        }
-
-        .engine-label {
-            font-size: 0.82em;
-            color: rgba(255, 255, 255, 0.6);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-
-        .engine-pills {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .engine-pill {
-            padding: 8px 16px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(255, 255, 255, 0.04);
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.85em;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .engine-pill:hover {
-            border-color: rgba(59, 130, 246, 0.5);
-            color: #fff;
-        }
-
-        .engine-pill.active {
-            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-            border-color: transparent;
-            color: #fff;
-            box-shadow: 0 2px 14px rgba(37, 99, 235, 0.45);
-        }
-
-        .badge-maigret {
-            background: rgba(16, 185, 129, 0.2);
-            color: #34d399;
-        }
-
-        .recon-meta {
-            margin-top: 8px;
-            font-size: 0.78em;
-            color: rgba(255, 255, 255, 0.65);
-            line-height: 1.4;
-            word-break: break-word;
-        }
-
-        .recon-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-top: 8px;
-        }
-
-        .recon-tag {
-            font-size: 0.7em;
-            padding: 2px 7px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            color: rgba(255, 255, 255, 0.65);
-        }
-
-        .search-controls {
+            .search-controls {
                 flex-direction: column;
             }
 
@@ -524,22 +466,13 @@
 
     <div class="glass-container">
         <div class="header" style="margin-bottom: 30px;">
-            <h1>OSINT Hybrid Analyzer</h1>
-            <p>Automated Deep Scan + Manual Verification</p>
+            <h1>OSINT Maigret Analyzer</h1>
+            <p>Automated Maigret Deep Scan + Manual Verification</p>
         </div>
 
         <div class="search-tabs">
             <button class="tab-btn active" data-type="username" onclick="setMode('username')">👤 Username</button>
             <button class="tab-btn" data-type="email" onclick="setMode('email')">📧 Email</button>
-        </div>
-
-        <div id="engineBar" class="engine-bar">
-            <span class="engine-label">Scan Engine</span>
-            <div class="engine-pills">
-                <button type="button" class="engine-pill active" data-engine="maigret" onclick="setEngine('maigret')">🕵️ Maigret</button>
-                <button type="button" class="engine-pill" data-engine="social-analyzer" onclick="setEngine('social-analyzer')">🌐 Social Analyzer</button>
-                <button type="button" class="engine-pill" data-engine="both" onclick="setEngine('both')">⚡ Both</button>
-            </div>
         </div>
 
         <div class="search-controls">
@@ -551,16 +484,35 @@
                 <option value="50" style="background: #111;">Top 50 Sites</option>
                 <option value="100" style="background: #111;" selected>Top 100 Sites</option>
                 <option value="200" style="background: #111;">Top 200 Sites</option>
+                <option value="full" style="background: #111;">Completo ~3000 (por pasadas)</option>
             </select>
 
             <button class="search-btn" id="runBtn" onclick="runHybridAnalysis()">Start Scan</button>
         </div>
 
+        <!-- Live Progress Panel -->
+        <div id="scanProgress" class="progress-panel">
+            <div class="progress-header">
+                <span id="progressStatus" class="progress-status">Preparando escaneo...</span>
+                <button type="button" id="stopBtn" class="stop-btn" onclick="stopScan()">⏹ Detener</button>
+            </div>
+            <div class="progress-stats">
+                <span>Sitios revisados: <strong id="statSitesChecked">0</strong> / <span id="statSitesTotal">0</span></span>
+                <span>Perfiles encontrados: <strong id="statFoundCount">0</strong></span>
+            </div>
+            <div class="progress-bar-track">
+                <div id="progressBarFill" class="progress-bar-fill"></div>
+            </div>
+        </div>
+
         <!-- Log Window (Hidden by default) -->
         <div id="processLog" class="log-window"></div>
 
-        <!-- Results Grid -->
-        <div id="resultsGrid" class="results-grid"></div>
+        <!-- Manual Recon Grid -->
+        <div id="manualGrid" class="results-grid"></div>
+
+        <!-- Maigret Live Results Grid -->
+        <div id="maigretGrid" class="results-grid"></div>
 
     </div>
 
@@ -578,8 +530,21 @@
         const USERNAME_RE = /^[a-zA-Z0-9._-]{2,64}$/;
         const PRIORITY_SITES = ['instagram', 'facebook', 'twitter', 'x.com', 'linkedin', 'github', 'tiktok', 'youtube', 'pinterest', 'reddit', 'tinder', 'bumble', 'discord', 'telegram', 'whatsapp'];
 
+        // Sequential passes covering up to 3000 ranked sites (<=500 per pass to stay within 55s timeout)
+        const FULL_SCAN_PASSES = [
+            { offset: 0, limit: 200, label: '1–200' },
+            { offset: 200, limit: 300, label: '201–500' },
+            { offset: 500, limit: 500, label: '501–1000' },
+            { offset: 1000, limit: 500, label: '1001–1500' },
+            { offset: 1500, limit: 500, label: '1501–2000' },
+            { offset: 2000, limit: 500, label: '2001–2500' },
+            { offset: 2500, limit: 500, label: '2501–3000' },
+        ];
+
         let currentMode = 'username';
-        let currentEngine = 'maigret';
+        let isScanning = false;
+        let stopRequested = false;
+        let activeController = null;
 
         function escapeHtml(value) {
             return String(value ?? '')
@@ -590,61 +555,32 @@
                 .replace(/'/g, '&#39;');
         }
 
-        function updateDepthOptions() {
-            const depth = document.getElementById('depthSelector');
-            if (currentEngine === 'social-analyzer') {
-                depth.innerHTML = `
-                    <option value="100" style="background: #111;">Top 100 Sites</option>
-                    <option value="500" style="background: #111;">Top 500 Sites</option>
-                    <option value="1000" style="background: #111;">All 1000 Sites</option>
-                `;
-            } else if (currentEngine === 'maigret') {
-                depth.innerHTML = `
-                    <option value="50" style="background: #111;">Top 50 Sites</option>
-                    <option value="100" style="background: #111;" selected>Top 100 Sites</option>
-                    <option value="200" style="background: #111;">Top 200 Sites</option>
-                `;
-            } else {
-                depth.innerHTML = `
-                    <option value="100" style="background: #111;" selected>Top 100 Sites</option>
-                    <option value="200" style="background: #111;">Top 200 Sites</option>
-                `;
-            }
-        }
-
-        function setEngine(engine) {
-            currentEngine = engine;
-            document.querySelectorAll('.engine-pill').forEach(b => b.classList.remove('active'));
-            const activePill = document.querySelector(`[data-engine="${engine}"]`);
-            if (activePill) activePill.classList.add('active');
-            updateDepthOptions();
-        }
-
         function setMode(mode) {
+            if (isScanning) {
+                stopScan();
+            }
             currentMode = mode;
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.querySelector(`[data-type="${mode}"]`).classList.add('active');
 
             const input = document.getElementById('searchInput');
             const depth = document.getElementById('depthSelector');
-            const engineBar = document.getElementById('engineBar');
 
             if (mode === 'username') {
                 input.placeholder = "e.g. johndoe (Exact username)";
                 depth.style.display = 'block';
-                engineBar.style.display = 'flex';
             } else if (mode === 'email') {
                 input.placeholder = "e.g. user@example.com";
                 depth.style.display = 'none';
-                engineBar.style.display = 'none';
             }
 
             // Clear current results
-            document.getElementById('resultsGrid').innerHTML = '';
+            document.getElementById('manualGrid').innerHTML = '';
+            document.getElementById('maigretGrid').innerHTML = '';
             document.getElementById('processLog').style.display = 'none';
+            document.getElementById('scanProgress').style.display = 'none';
         }
 
-        // Logger
         function log(message, type = 'info') {
             const logWindow = document.getElementById('processLog');
             logWindow.style.display = 'block';
@@ -655,66 +591,131 @@
             logWindow.scrollTop = logWindow.scrollHeight;
         }
 
+        function updateProgressUI({ visible = true, status = '', checked = 0, total = 0, found = 0, percent = 0, showStop = true }) {
+            const panel = document.getElementById('scanProgress');
+            panel.style.display = visible ? 'block' : 'none';
+            if (!visible) return;
+            document.getElementById('progressStatus').textContent = status;
+            document.getElementById('statSitesChecked').textContent = String(checked);
+            document.getElementById('statSitesTotal').textContent = String(total);
+            document.getElementById('statFoundCount').textContent = String(found);
+            const clampedPct = Math.max(0, Math.min(100, percent));
+            document.getElementById('progressBarFill').style.width = `${clampedPct}%`;
+            const stopBtn = document.getElementById('stopBtn');
+            stopBtn.style.display = showStop ? 'inline-block' : 'none';
+            stopBtn.disabled = stopRequested;
+        }
+
+        function stopScan() {
+            if (!isScanning) return;
+            stopRequested = true;
+            document.getElementById('stopBtn').disabled = true;
+            log('[Maigret] Deteniendo escaneo a solicitud del usuario...', 'warn');
+            if (activeController) {
+                activeController.abort();
+            }
+        }
+
+        function sortMaigretResults(list) {
+            list.sort((a, b) => {
+                const linkA = (a.url || '').toLowerCase();
+                const linkB = (b.url || '').toLowerCase();
+                const idxA = PRIORITY_SITES.findIndex(p => linkA.includes(p));
+                const idxB = PRIORITY_SITES.findIndex(p => linkB.includes(p));
+                if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+                if (idxA !== -1) return -1;
+                if (idxB !== -1) return 1;
+                const rankDiff = (a.rank || 9999999) - (b.rank || 9999999);
+                if (rankDiff !== 0) return rankDiff;
+                return (a.site || '').toLowerCase().localeCompare((b.site || '').toLowerCase());
+            });
+        }
+
+        function renderMaigretGrid(results, isFinished) {
+            const grid = document.getElementById('maigretGrid');
+            grid.innerHTML = '';
+
+            const suffix = isFinished ? '' : ' — en vivo...';
+            addSeparator(grid, `🕵️ Maigret Matches (${results.length})${suffix}`);
+
+            if (results.length === 0) {
+                if (isFinished) {
+                    const empty = document.createElement('div');
+                    empty.style.cssText = 'grid-column:1/-1; text-align:center; padding:16px; color:#fff; opacity:0.5;';
+                    empty.textContent = 'No claimed profiles found by Maigret in this scope.';
+                    grid.appendChild(empty);
+                }
+                return;
+            }
+
+            results.forEach(r => addMaigretResultCard(grid, r));
+        }
+
         async function runHybridAnalysis() {
+            if (isScanning) return;
+
             const query = document.getElementById('searchInput').value.trim();
             const btn = document.getElementById('runBtn');
-            const grid = document.getElementById('resultsGrid');
+            const manualGrid = document.getElementById('manualGrid');
+            const maigretGrid = document.getElementById('maigretGrid');
 
             if (!query) { alert("Please enter a target."); return; }
 
-            // Reset
-            grid.innerHTML = '';
+            // Reset UI
+            manualGrid.innerHTML = '';
+            maigretGrid.innerHTML = '';
             document.getElementById('processLog').innerHTML = '';
+            document.getElementById('scanProgress').style.display = 'none';
+
+            // 1. Render Manual Tools IMMEDIATELY
+            renderManualSection(query, manualGrid);
+
+            // 2. Start Maigret Backend Scan for usernames
+            if (currentMode !== 'username') {
+                log("Automated Maigret scan is only available for Usernames. Use manual verification tools above.", 'info');
+                return;
+            }
+
+            if (!USERNAME_RE.test(query)) {
+                log("Invalid username format (use 2-64 chars: letters, numbers, '.', '_' or '-').", 'error');
+                return;
+            }
+
+            isScanning = true;
+            stopRequested = false;
             btn.disabled = true;
             btn.innerText = "Scanning...";
 
-            // 1. Render Manual Tools IMMEDIATELY (Hybrid)
-            renderManualSection(query, grid);
-
-            // 2. Start Backend Scan
-            if (currentMode === 'username') {
-                if (currentEngine === 'maigret' || currentEngine === 'both') {
-                    try {
-                        await runMaigretScan(query, grid);
-                    } catch (e) {
-                        log(`Maigret Error: ${e.message}`, 'error');
-                    }
-                }
-                if (currentEngine === 'social-analyzer' || currentEngine === 'both') {
-                    try {
-                        await runSocialAnalyzerScan(query, grid);
-                    } catch (e) {
-                        log(`Social Analyzer Error: ${e.message}. Using available results/manual tools.`, 'error');
-                    }
-                }
-            } else {
-                log("Automated scan only available for Usernames currently. Use verification tools below.", 'info');
+            try {
+                await runMaigretScan(query);
+            } catch (e) {
+                log(`Maigret Error: ${e.message}`, 'error');
+            } finally {
+                isScanning = false;
+                activeController = null;
+                btn.disabled = false;
+                btn.innerText = "Start Scan";
             }
-
-            btn.disabled = false;
-            btn.innerText = "Start Scan";
         }
 
-        async function runMaigretScan(query, grid) {
-            if (!USERNAME_RE.test(query)) {
-                throw new Error("Invalid username format (use 2-64 chars: letters, numbers, '.', '_' or '-').");
-            }
-
-            const depth = Math.min(250, Math.max(10, parseInt(document.getElementById('depthSelector').value, 10) || 100));
-            log(`[Maigret] Scanning public profiles for "${query}" (Top ${depth} sites)...`);
-
+        async function fetchMaigretPass(username, offset, limit, signal) {
             const res = await fetch(`${API_URL}/api/maigret/search`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    username: query,
-                    top_sites: depth,
+                    username,
+                    offset,
+                    limit,
                     parse_metadata: true
-                })
+                }),
+                signal
             });
 
             if (res.status === 404) {
-                throw new Error("Maigret endpoint not deployed on Space yet (404). Try Social Analyzer or wait for Space rebuild.");
+                throw Object.assign(
+                    new Error("Maigret endpoint not deployed on Space yet (404). Wait for Space rebuild."),
+                    { fatal: true }
+                );
             }
 
             let data = null;
@@ -725,119 +726,151 @@
             }
 
             if (!res.ok) {
-                throw new Error(data.error || `Maigret request failed (${res.status})`);
+                const err = new Error(data.error || `Maigret request failed (${res.status})`);
+                err.status = res.status;
+                if (res.status === 429) err.rateLimited = true;
+                throw err;
             }
 
-            const results = Array.isArray(data.results) ? data.results.slice() : [];
-
-            results.sort((a, b) => {
-                const linkA = (a.url || '').toLowerCase();
-                const linkB = (b.url || '').toLowerCase();
-                const idxA = PRIORITY_SITES.findIndex(p => linkA.includes(p));
-                const idxB = PRIORITY_SITES.findIndex(p => linkB.includes(p));
-                if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-                if (idxA !== -1) return -1;
-                if (idxB !== -1) return 1;
-                return (a.rank || 9999999) - (b.rank || 9999999);
-            });
-
-            const truncNote = data.truncated ? ' (partial: global timeout reached)' : '';
-            log(`[Maigret v${data.version || '?'}] Found ${results.length} claimed profiles in ${data.elapsed_seconds ?? '?'}s (${data.sites_checked ?? depth} sites checked)${truncNote}.`, 'success');
-
-            if (results.length > 0) {
-                addSeparator(grid, `🕵️ Maigret Matches (${results.length})`);
-                results.forEach(r => addMaigretResultCard(grid, r));
-            } else {
-                addSeparator(grid, `🕵️ Maigret Matches (0)`);
-                const empty = document.createElement('div');
-                empty.style.cssText = 'grid-column:1/-1; text-align:center; padding:16px; color:#fff; opacity:0.5;';
-                empty.textContent = 'No claimed profiles found by Maigret in this scope.';
-                grid.appendChild(empty);
-            }
+            return data;
         }
 
-        async function runSocialAnalyzerScan(query, grid) {
-            const depth = parseInt(document.getElementById('depthSelector').value, 10) || 100;
-            const uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
-                return v.toString(16);
+        async function runMaigretScan(query) {
+            const depthVal = document.getElementById('depthSelector').value;
+            const passes = depthVal === 'full'
+                ? FULL_SCAN_PASSES
+                : [{
+                    offset: 0,
+                    limit: Math.min(500, Math.max(10, parseInt(depthVal, 10) || 100)),
+                    label: `1–${Math.min(500, Math.max(10, parseInt(depthVal, 10) || 100))}`
+                }];
+
+            const totalPlannedSites = passes.reduce((acc, p) => acc + p.limit, 0);
+            const totalPasses = passes.length;
+
+            const seenSites = new Set();
+            const seenUrls = new Set();
+            const accumulated = [];
+            let totalChecked = 0;
+            let completedPasses = 0;
+            let failedPasses = 0;
+
+            updateProgressUI({
+                visible: true,
+                status: totalPasses > 1
+                    ? `Pasada 1 de ${totalPasses} (sitios ${passes[0].label})...`
+                    : `Escaneando Top ${totalPlannedSites} sitios...`,
+                checked: 0,
+                total: totalPlannedSites,
+                found: 0,
+                percent: 2,
+                showStop: true
             });
 
-            log(`[Social Analyzer] Connecting to scan engine (${depth} sites)...`);
+            log(
+                totalPasses > 1
+                    ? `[Maigret] Iniciando escaneo completo para "${query}" en ${totalPasses} pasadas (~${totalPlannedSites} sitios)...`
+                    : `[Maigret] Scanning public profiles for "${query}" (Top ${totalPlannedSites} sites)...`
+            );
 
-            // Fetch Settings to get site list
-            const settingsRes = await fetch(`${API_URL}/get_settings`);
-            if (!settingsRes.ok) throw new Error("Backend offline");
-            const settings = await settingsRes.json();
+            for (let i = 0; i < totalPasses; i++) {
+                if (stopRequested) break;
 
-            // Config Scope
-            let sites = settings.websites || [];
-            sites.sort((a, b) => (a.global_rank || 999999) - (b.global_rank || 999999));
-            const selectedSites = sites.slice(0, depth);
-            const inputIds = selectedSites.map(s => s.index).join(',');
+                const pass = passes[i];
+                const passNum = i + 1;
 
-            // Save Scope
-            await fetch(`${API_URL}/save_settings`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    websites: inputIds,
-                    google_key: settings.google?.[0] || '',
-                    google_cv: settings.google?.[1] || '',
-                    user_agent: settings.user_agent,
-                    proxy: settings.proxy
-                })
-            });
+                updateProgressUI({
+                    visible: true,
+                    status: totalPasses > 1
+                        ? `Pasada ${passNum} de ${totalPasses} (sitios ${pass.label})...`
+                        : `Escaneando Top ${pass.limit} sitios...`,
+                    checked: totalChecked,
+                    total: totalPlannedSites,
+                    found: accumulated.length,
+                    percent: Math.max(2, Math.round((totalChecked / totalPlannedSites) * 100)),
+                    showStop: true
+                });
 
-            log(`[Social Analyzer] Scope set. Launching scan for "${query}"...`);
+                activeController = new AbortController();
 
-            // Execute
-            const res = await fetch(`${API_URL}/analyze_string`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ string: query, option: 'FindUserProfilesFast', uuid: uuid })
-            });
+                try {
+                    const data = await fetchMaigretPass(query, pass.offset, pass.limit, activeController.signal);
+                    const batchResults = Array.isArray(data.results) ? data.results : [];
+                    const checkedNow = Number(data.sites_checked) || pass.limit;
+                    totalChecked += checkedNow;
+                    completedPasses += 1;
 
-            if (!res.ok) throw new Error(`Scan failed (${res.status})`);
+                    let addedCount = 0;
+                    for (const item of batchResults) {
+                        const siteKey = (item.site || '').trim().toLowerCase();
+                        const urlKey = (item.url || '').trim().toLowerCase().replace(/\/+$/, '');
+                        if (!siteKey && !urlKey) continue;
+                        if ((siteKey && seenSites.has(siteKey)) || (urlKey && seenUrls.has(urlKey))) {
+                            continue;
+                        }
+                        if (siteKey) seenSites.add(siteKey);
+                        if (urlKey) seenUrls.add(urlKey);
+                        accumulated.push(item);
+                        addedCount += 1;
+                    }
 
-            const data = await res.json();
-            const results = data.user_info_normal?.data || [];
+                    sortMaigretResults(accumulated);
+                    renderMaigretGrid(accumulated, false);
 
-            // FILTERING LOGIC (Strict 90%+)
-            const validResults = results.filter(r => {
-                const rateStr = String(r.rate);
-                const confidence = parseFloat(rateStr.replace(/[^0-9.]/g, ''));
-                r.cleanRate = confidence;
-                return confidence >= 90;
-            });
+                    const truncNote = data.truncated ? ' (parcial: timeout 55s)' : '';
+                    log(
+                        `[Maigret v${data.version || '?'}] Pasada ${passNum}/${totalPasses} (${pass.label}): +${addedCount} perfiles (${accumulated.length} acumulados) en ${data.elapsed_seconds ?? '?'}s (${checkedNow} sitios)${truncNote}.`,
+                        'success'
+                    );
 
-            // SORTING LOGIC (Major Sites First)
-            validResults.sort((a, b) => {
-                const linkA = (a.url || a.link || '').toLowerCase();
-                const linkB = (b.url || b.link || '').toLowerCase();
+                    updateProgressUI({
+                        visible: true,
+                        status: passNum < totalPasses
+                            ? `Pasada ${passNum} de ${totalPasses} lista. Continuando...`
+                            : `Escaneo completado (${totalPasses}/${totalPasses} pasadas)`,
+                        checked: totalChecked,
+                        total: totalPlannedSites,
+                        found: accumulated.length,
+                        percent: Math.round((totalChecked / totalPlannedSites) * 100),
+                        showStop: passNum < totalPasses
+                    });
 
-                const idxA = PRIORITY_SITES.findIndex(p => linkA.includes(p));
-                const idxB = PRIORITY_SITES.findIndex(p => linkB.includes(p));
-
-                if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-                if (idxA !== -1) return -1;
-                if (idxB !== -1) return 1;
-
-                return 0;
-            });
-
-            log(`[Social Analyzer] Complete: ${validResults.length} high-confidence matches found.`, 'success');
-
-            if (validResults.length > 0) {
-                addSeparator(grid, `✅ Social Analyzer — Verified Signals (${validResults.length})`);
-                validResults.forEach(r => addResultCard(grid, r, 'verified'));
-            } else {
-                log("[Social Analyzer] No 90%+ matches found. Try Manual Tools.", 'info');
-                const empty = document.createElement('div');
-                empty.style.cssText = 'grid-column:1/-1; text-align:center; padding:20px; color:#fff; opacity:0.5;';
-                empty.textContent = 'No high-confidence Social Analyzer matches. Use manual tools above.';
-                grid.appendChild(empty);
+                    if (data.has_more === false) {
+                        break;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        log(`[Maigret] Escaneo detenido en pasada ${passNum}/${totalPasses}. Se conservan ${accumulated.length} perfiles.`, 'warn');
+                        break;
+                    }
+                    failedPasses += 1;
+                    log(`[Maigret] Error en pasada ${passNum}/${totalPasses} (${pass.label}): ${err.message}. Se conservan ${accumulated.length} perfiles previos.`, 'error');
+                    if (err && (err.fatal || err.rateLimited)) {
+                        break;
+                    }
+                }
             }
+
+            renderMaigretGrid(accumulated, true);
+
+            let finalStatus = `Escaneo completado (${completedPasses}/${totalPasses} pasadas)`;
+            if (stopRequested) {
+                finalStatus = `Escaneo detenido (${completedPasses}/${totalPasses} pasadas completadas)`;
+            } else if (failedPasses > 0) {
+                finalStatus = `Finalizado con ${failedPasses} pasada(s) con error (${completedPasses}/${totalPasses} OK)`;
+            }
+
+            updateProgressUI({
+                visible: true,
+                status: finalStatus,
+                checked: totalChecked,
+                total: totalPlannedSites,
+                found: accumulated.length,
+                percent: stopRequested
+                    ? Math.round((totalChecked / totalPlannedSites) * 100)
+                    : 100,
+                showStop: false
+            });
         }
 
         function renderManualSection(q, container) {
@@ -869,13 +902,10 @@
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
 
-            let badgeClass = type === 'verified' ? 'badge-verified' : (type === 'manual' ? 'badge-manual' : 'badge-unverified');
-            let badgeText = type.toUpperCase();
-
             a.innerHTML = `
                 <div class="recon-title">
-                    ${escapeHtml(title)}
-                    <span class="badge ${badgeClass}">${escapeHtml(badgeText)}</span>
+                    <span>${escapeHtml(title)}</span>
+                    <span class="badge badge-manual">${escapeHtml(type.toUpperCase())}</span>
                 </div>
                 <div class="recon-desc">${escapeHtml(desc)}</div>
             `;
@@ -918,44 +948,6 @@
                 </div>
                 ${metaHtml}
                 ${tagsHtml}
-            `;
-            container.appendChild(a);
-        }
-
-        function addResultCard(container, r, type) {
-            const link = r.url || r.link;
-            let siteName = 'Unknown';
-            try {
-                siteName = new URL(link).hostname.replace('www.', '');
-            } catch (e) {
-                siteName = r.site || 'Site';
-            }
-
-            const confidence = r.cleanRate || 0;
-
-            let badgeColor = 'badge-verified';
-            let badgeText = 'HIGH SIGNAL';
-
-            if (confidence < 90) {
-                badgeText = 'POTENTIAL';
-                badgeColor = 'badge-unverified';
-            }
-
-            const a = document.createElement('a');
-            a.className = 'recon-card';
-            a.href = link;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-
-            a.innerHTML = `
-                <div class="recon-title">
-                    <span>${escapeHtml(siteName)}</span>
-                    <span class="badge ${badgeColor}">${badgeText}</span>
-                </div>
-                <div class="recon-desc" style="display:flex; justify-content:space-between; align-items:center;">
-                    <span>Confidence: ${confidence}%</span>
-                    <span style="color:#3b82f6; font-weight:bold; font-size:0.9em;">Verify ↗</span>
-                </div>
             `;
             container.appendChild(a);
         }

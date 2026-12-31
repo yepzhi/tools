@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """
-Unified OSINT Gateway for Yepzhi Tools (Hugging Face Space).
+Maigret OSINT API Server for Yepzhi Tools (Hugging Face Space).
 
-- Exposes Maigret username search API under /api/maigret/*
-  (public profiles only, strict concurrency, timeouts, and rate limits).
-- Transparently proxies all other routes (/get_settings, /save_settings,
-  /analyze_string, etc.) to the local qeeqbox/social-analyzer server so the
-  existing Social Analyzer flow remains 100% intact.
+Exposes paginated Maigret username search under /api/maigret/*
+(public profiles only, strict concurrency, timeouts, and rate limits).
 """
 
 import asyncio
@@ -17,32 +14,35 @@ import re
 import time
 from collections import defaultdict, deque
 from contextlib import redirect_stdout
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 
-import aiohttp
 from aiohttp import web
 
 import maigret
 from maigret.checking import maigret as maigret_search
 from maigret.result import MaigretCheckStatus
-from maigret.sites import MaigretDatabase
+from maigret.sites import MaigretDatabase, MaigretSite
 
 # ---------------------------------------------------------------------------
 # Configuration & Responsible-Use Limits
 # ---------------------------------------------------------------------------
 HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "7860"))
-SOCIAL_ANALYZER_URL = os.environ.get("SOCIAL_ANALYZER_URL", "http://127.0.0.1:7861").rstrip("/")
 
-MAX_TOP_SITES = int(os.environ.get("MAIGRET_MAX_TOP_SITES", "250"))
-MIN_TOP_SITES = 10
+MIN_LIMIT = 10
+MAX_LIMIT = int(os.environ.get("MAIGRET_MAX_LIMIT", "500"))
+MAX_TOTAL_SITES = int(os.environ.get("MAIGRET_MAX_TOTAL_SITES", "3000"))
 DEFAULT_TOP_SITES = 100
-SITE_TIMEOUT_SEC = int(os.environ.get("MAIGRET_SITE_TIMEOUT", "8"))
+
+SITE_TIMEOUT_SEC = int(os.environ.get("MAIGRET_SITE_TIMEOUT", "6"))
 GLOBAL_TIMEOUT_SEC = int(os.environ.get("MAIGRET_GLOBAL_TIMEOUT", "55"))
-MAX_CONNECTIONS_PER_SCAN = int(os.environ.get("MAIGRET_MAX_CONNECTIONS", "30"))
+MAX_CONNECTIONS_PER_SCAN = int(os.environ.get("MAIGRET_MAX_CONNECTIONS", "50"))
 MAX_CONCURRENT_SCANS = int(os.environ.get("MAIGRET_MAX_CONCURRENT", "2"))
 
-RATE_LIMIT_MAX_REQUESTS = int(os.environ.get("MAIGRET_RATE_LIMIT_MAX", "10"))
+# Rate limit tuned so a full multi-pass scan (7 passes / 3000 sites) never
+# self-blocks, while still capping abuse per IP within the rolling window.
+RATE_LIMIT_MAX_REQUESTS = int(os.environ.get("MAIGRET_RATE_LIMIT_MAX", "30"))
+RATE_LIMIT_MAX_SITES = int(os.environ.get("MAIGRET_RATE_LIMIT_MAX_SITES", "9000"))
 RATE_LIMIT_WINDOW_SEC = int(os.environ.get("MAIGRET_RATE_LIMIT_WINDOW", "300"))
 
 USERNAME_RE = re.compile(r"^[a-zA-Z0-9._-]{2,64}$")
@@ -65,7 +65,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-logger = logging.getLogger("yepzhi-osint-gateway")
+logger = logging.getLogger("yepzhi-maigret-api")
 maigret_logger = logging.getLogger("maigret-worker")
 maigret_logger.setLevel(logging.ERROR)
 
@@ -73,19 +73,29 @@ maigret_logger.setLevel(logging.ERROR)
 # Global State
 # ---------------------------------------------------------------------------
 db: MaigretDatabase | None = None
+ranked_sites_ordered: List[Tuple[str, MaigretSite]] = []
 scan_semaphore = asyncio.Semaphore(MAX_CONCURRENT_SCANS)
+# Per-IP rolling history of (timestamp, sites_requested)
 ip_requests: Dict[str, deque] = defaultdict(deque)
 
 
-def load_maigret_db() -> MaigretDatabase:
-    """Load Maigret's built-in public site database once at startup."""
+def load_maigret_db() -> Tuple[MaigretDatabase, List[Tuple[str, MaigretSite]]]:
+    """Load Maigret's built-in site database once and precompute ranked order."""
     data_path = os.path.join(maigret.__path__[0], "resources", "data.json")
     database = MaigretDatabase()
     # Silence verbose stdout messages about engine field overrides during load
     with redirect_stdout(io.StringIO()):
         database.load_from_path(data_path)
-    logger.info("Loaded Maigret database (%d total entries) from %s", len(database.sites), data_path)
-    return database
+
+    # Precompute enabled username sites ordered by Alexa rank ascending
+    ordered = list(database.ranked_sites_dict(disabled=False).items())
+    logger.info(
+        "Loaded Maigret database (%d total entries, %d enabled ranked sites) from %s",
+        len(database.sites),
+        len(ordered),
+        data_path,
+    )
+    return database, ordered
 
 
 def get_client_ip(request: web.Request) -> str:
@@ -95,16 +105,28 @@ def get_client_ip(request: web.Request) -> str:
     return request.remote or "unknown"
 
 
-def check_rate_limit(client_ip: str) -> bool:
-    """Return True if request is allowed, False if rate-limited."""
+def check_rate_limit(client_ip: str, requested_sites: int) -> Tuple[bool, str]:
+    """Return (allowed, reason) using both request-count and site-budget caps."""
     now = time.monotonic()
     bucket = ip_requests[client_ip]
-    while bucket and (now - bucket[0]) > RATE_LIMIT_WINDOW_SEC:
+    while bucket and (now - bucket[0][0]) > RATE_LIMIT_WINDOW_SEC:
         bucket.popleft()
+
     if len(bucket) >= RATE_LIMIT_MAX_REQUESTS:
-        return False
-    bucket.append(now)
-    return True
+        return (
+            False,
+            "Rate limit exceeded (too many requests). Please wait a few minutes.",
+        )
+
+    sites_used = sum(entry[1] for entry in bucket)
+    if (sites_used + requested_sites) > RATE_LIMIT_MAX_SITES:
+        return (
+            False,
+            "Rate limit exceeded (site scan budget reached). Please wait a few minutes.",
+        )
+
+    bucket.append((now, requested_sites))
+    return True, ""
 
 
 def extract_safe_metadata(ids_data: Any) -> Dict[str, str]:
@@ -137,54 +159,108 @@ def cors_headers() -> Dict[str, str]:
 
 @web.middleware
 async def cors_middleware(request: web.Request, handler):
-    if request.method == "OPTIONS" and request.path.startswith("/api/maigret"):
+    if request.method == "OPTIONS":
         return web.Response(status=204, headers=cors_headers())
     response = await handler(request)
-    if request.path.startswith("/api/maigret"):
-        for k, v in cors_headers().items():
-            response.headers[k] = v
+    for k, v in cors_headers().items():
+        response.headers[k] = v
     return response
 
 
 # ---------------------------------------------------------------------------
-# Maigret Endpoints
+# Health & Root Endpoints
 # ---------------------------------------------------------------------------
-async def handle_maigret_health(request: web.Request) -> web.Response:
+def build_health_payload() -> Dict[str, Any]:
+    total_available = min(len(ranked_sites_ordered), MAX_TOTAL_SITES)
+    return {
+        "status": "ok",
+        "engine": "maigret",
+        "version": getattr(maigret, "__version__", "unknown"),
+        "sites_loaded": len(db.sites) if db else 0,
+        "sites_enabled": len(ranked_sites_ordered),
+        "max_scannable_sites": total_available,
+        "limits": {
+            "min_limit": MIN_LIMIT,
+            "max_limit": MAX_LIMIT,
+            "max_total_sites": MAX_TOTAL_SITES,
+            "default_top_sites": DEFAULT_TOP_SITES,
+            "site_timeout_sec": SITE_TIMEOUT_SEC,
+            "global_timeout_sec": GLOBAL_TIMEOUT_SEC,
+            "max_concurrent_scans": MAX_CONCURRENT_SCANS,
+            "rate_limit_max_requests": RATE_LIMIT_MAX_REQUESTS,
+            "rate_limit_max_sites": RATE_LIMIT_MAX_SITES,
+            "rate_limit_window_sec": RATE_LIMIT_WINDOW_SEC,
+        },
+    }
+
+
+async def handle_root(request: web.Request) -> web.Response:
     return web.json_response(
         {
+            "service": "yepzhi-osint-maigret",
             "status": "ok",
             "engine": "maigret",
             "version": getattr(maigret, "__version__", "unknown"),
-            "sites_loaded": len(db.sites) if db else 0,
-            "limits": {
-                "min_top_sites": MIN_TOP_SITES,
-                "max_top_sites": MAX_TOP_SITES,
-                "default_top_sites": DEFAULT_TOP_SITES,
-                "site_timeout_sec": SITE_TIMEOUT_SEC,
-                "global_timeout_sec": GLOBAL_TIMEOUT_SEC,
-                "max_concurrent_scans": MAX_CONCURRENT_SCANS,
-            },
+            "endpoints": [
+                "GET /health",
+                "GET /api/maigret/health",
+                "POST /api/maigret/search",
+            ],
         }
     )
 
 
-async def handle_maigret_search(request: web.Request) -> web.Response:
-    if db is None:
-        return web.json_response({"error": "Maigret database not initialized"}, status=503)
+async def handle_maigret_health(request: web.Request) -> web.Response:
+    return web.json_response(build_health_payload())
 
-    client_ip = get_client_ip(request)
-    if not check_rate_limit(client_ip):
+
+# ---------------------------------------------------------------------------
+# Maigret Paginated Search Endpoint
+# ---------------------------------------------------------------------------
+def parse_slice_params(payload: Dict[str, Any], total_available: int) -> Tuple[int, int]:
+    """
+    Parse pagination parameters with backward compatibility for `top_sites`.
+    - Supports `{offset, limit}` (0-based offset, clamped to MAX_TOTAL_SITES).
+    - Falls back to `{top_sites}` when `offset` and `limit` are omitted.
+    """
+    has_offset = "offset" in payload and payload.get("offset") is not None
+    has_limit = "limit" in payload and payload.get("limit") is not None
+
+    if has_offset or has_limit:
+        try:
+            offset = int(payload.get("offset", 0))
+        except (TypeError, ValueError):
+            offset = 0
+        try:
+            limit = int(payload.get("limit", payload.get("top_sites", DEFAULT_TOP_SITES)))
+        except (TypeError, ValueError):
+            limit = DEFAULT_TOP_SITES
+    else:
+        offset = 0
+        try:
+            limit = int(payload.get("top_sites", DEFAULT_TOP_SITES))
+        except (TypeError, ValueError):
+            limit = DEFAULT_TOP_SITES
+
+    max_offset = max(0, total_available - 1) if total_available > 0 else 0
+    offset = max(0, min(max_offset, offset))
+    limit = max(MIN_LIMIT, min(MAX_LIMIT, limit))
+    return offset, limit
+
+
+async def handle_maigret_search(request: web.Request) -> web.Response:
+    if db is None or not ranked_sites_ordered:
         return web.json_response(
-            {
-                "error": "Rate limit exceeded. Please wait a few minutes before running another scan.",
-            },
-            status=429,
+            {"error": "Maigret database not initialized"}, status=503
         )
 
     try:
         payload = await request.json()
     except Exception:
         return web.json_response({"error": "Invalid JSON body"}, status=400)
+
+    if not isinstance(payload, dict):
+        return web.json_response({"error": "JSON body must be an object"}, status=400)
 
     username = str(payload.get("username", "")).strip()
     if not username or not USERNAME_RE.match(username):
@@ -195,11 +271,17 @@ async def handle_maigret_search(request: web.Request) -> web.Response:
             status=400,
         )
 
-    try:
-        top_sites = int(payload.get("top_sites", DEFAULT_TOP_SITES))
-    except (TypeError, ValueError):
-        top_sites = DEFAULT_TOP_SITES
-    top_sites = max(MIN_TOP_SITES, min(MAX_TOP_SITES, top_sites))
+    total_available = min(len(ranked_sites_ordered), MAX_TOTAL_SITES)
+    offset, limit = parse_slice_params(payload, total_available)
+    slice_end = min(offset + limit, total_available)
+    batch_items = ranked_sites_ordered[offset:slice_end]
+    sites_dict = dict(batch_items)
+    sites_checked = len(sites_dict)
+
+    client_ip = get_client_ip(request)
+    allowed, rate_msg = check_rate_limit(client_ip, sites_checked)
+    if not allowed:
+        return web.json_response({"error": rate_msg}, status=429)
 
     parse_metadata = bool(payload.get("parse_metadata", True))
 
@@ -208,7 +290,9 @@ async def handle_maigret_search(request: web.Request) -> web.Response:
         await asyncio.wait_for(scan_semaphore.acquire(), timeout=5.0)
     except asyncio.TimeoutError:
         return web.json_response(
-            {"error": "Maigret engine is busy with other scans. Please retry in a few seconds."},
+            {
+                "error": "Maigret engine is busy with other scans. Please retry in a few seconds."
+            },
             status=429,
         )
 
@@ -217,14 +301,11 @@ async def handle_maigret_search(request: web.Request) -> web.Response:
     output_container: Dict[str, Any] = {}
 
     try:
-        sites = db.ranked_sites_dict(top=top_sites)
-        sites_checked = len(sites)
-
         try:
             raw_results = await asyncio.wait_for(
                 maigret_search(
                     username=username,
-                    site_dict=sites,
+                    site_dict=sites_dict,
                     logger=maigret_logger,
                     timeout=SITE_TIMEOUT_SEC,
                     is_parsing_enabled=parse_metadata,
@@ -271,12 +352,20 @@ async def handle_maigret_search(request: web.Request) -> web.Response:
 
         matches.sort(key=lambda item: (item["rank"], item["site"].lower()))
         elapsed = round(time.monotonic() - started, 2)
+        has_more = slice_end < total_available
 
         return web.json_response(
             {
                 "engine": "maigret",
                 "version": getattr(maigret, "__version__", "unknown"),
                 "username": username,
+                "offset": offset,
+                "limit": limit,
+                "range_start": offset + 1 if sites_checked > 0 else 0,
+                "range_end": slice_end,
+                "total_available": total_available,
+                "has_more": has_more,
+                "next_offset": slice_end if has_more else None,
                 "sites_checked": sites_checked,
                 "found_count": len(matches),
                 "elapsed_seconds": elapsed,
@@ -285,7 +374,12 @@ async def handle_maigret_search(request: web.Request) -> web.Response:
             }
         )
     except Exception as exc:
-        logger.exception("Maigret scan error for username=%s", username)
+        logger.exception(
+            "Maigret scan error for username=%s offset=%d limit=%d",
+            username,
+            offset,
+            limit,
+        )
         return web.json_response(
             {"error": f"Maigret scan failed: {exc.__class__.__name__}"},
             status=500,
@@ -294,93 +388,24 @@ async def handle_maigret_search(request: web.Request) -> web.Response:
         scan_semaphore.release()
 
 
-# ---------------------------------------------------------------------------
-# Transparent Reverse Proxy to Social Analyzer
-# ---------------------------------------------------------------------------
-HOP_BY_HOP_HEADERS = {
-    "connection",
-    "keep-alive",
-    "proxy-authenticate",
-    "proxy-authorization",
-    "te",
-    "trailers",
-    "transfer-encoding",
-    "upgrade",
-    "host",
-}
-
-
-async def handle_proxy(request: web.Request) -> web.StreamResponse:
-    if not SOCIAL_ANALYZER_URL:
-        return web.json_response(
-            {"error": "Social Analyzer upstream is not configured"},
-            status=502,
-        )
-
-    target_url = f"{SOCIAL_ANALYZER_URL}{request.rel_url}"
-    req_headers = {
-        k: v for k, v in request.headers.items() if k.lower() not in HOP_BY_HOP_HEADERS
-    }
-    body = await request.read()
-
-    session: aiohttp.ClientSession = request.app["proxy_session"]
-    try:
-        async with session.request(
-            method=request.method,
-            url=target_url,
-            headers=req_headers,
-            data=body if body else None,
-            allow_redirects=False,
-        ) as upstream_resp:
-            resp_headers = {
-                k: v
-                for k, v in upstream_resp.headers.items()
-                if k.lower() not in HOP_BY_HOP_HEADERS
-            }
-            payload = await upstream_resp.read()
-            return web.Response(
-                status=upstream_resp.status,
-                headers=resp_headers,
-                body=payload,
-            )
-    except aiohttp.ClientError as exc:
-        logger.warning("Proxy error forwarding %s %s: %s", request.method, request.rel_url, exc)
-        return web.json_response(
-            {"error": "Social Analyzer backend is starting up or unavailable"},
-            status=502,
-            headers=cors_headers(),
-        )
-
-
 async def on_startup(app: web.Application) -> None:
-    global db
-    db = load_maigret_db()
-    timeout = aiohttp.ClientTimeout(total=180, connect=10)
-    app["proxy_session"] = aiohttp.ClientSession(timeout=timeout)
-
-
-async def on_cleanup(app: web.Application) -> None:
-    session = app.get("proxy_session")
-    if session:
-        await session.close()
+    global db, ranked_sites_ordered
+    db, ranked_sites_ordered = load_maigret_db()
 
 
 def create_app() -> web.Application:
-    app = web.Application(middlewares=[cors_middleware], client_max_size=2 * 1024 * 1024)
+    app = web.Application(
+        middlewares=[cors_middleware], client_max_size=2 * 1024 * 1024
+    )
     app.on_startup.append(on_startup)
-    app.on_cleanup.append(on_cleanup)
 
+    app.router.add_get("/", handle_root)
+    app.router.add_get("/health", handle_maigret_health)
     app.router.add_get("/api/maigret/health", handle_maigret_health)
     app.router.add_post("/api/maigret/search", handle_maigret_search)
-    app.router.add_route("*", "/{tail:.*}", handle_proxy)
     return app
 
 
 if __name__ == "__main__":
-    logger.info(
-        "Starting Yepzhi OSINT Gateway on %s:%s (upstream Social Analyzer: %s)",
-        HOST,
-        PORT,
-        SOCIAL_ANALYZER_URL or "disabled",
-    )
+    logger.info("Starting Yepzhi Maigret OSINT API on %s:%s", HOST, PORT)
     web.run_app(create_app(), host=HOST, port=PORT)
