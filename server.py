@@ -39,18 +39,48 @@ GLOBAL_TIMEOUT_SEC = int(os.environ.get("MAIGRET_GLOBAL_TIMEOUT", "55"))
 MAX_CONNECTIONS_PER_SCAN = int(os.environ.get("MAIGRET_MAX_CONNECTIONS", "50"))
 MAX_CONCURRENT_SCANS = int(os.environ.get("MAIGRET_MAX_CONCURRENT", "2"))
 
-# Rate limit tuned so a full multi-pass scan (7 passes / 3000 sites) never
-# self-blocks, while still capping abuse per IP within the rolling window.
-RATE_LIMIT_MAX_REQUESTS = int(os.environ.get("MAIGRET_RATE_LIMIT_MAX", "30"))
-RATE_LIMIT_MAX_SITES = int(os.environ.get("MAIGRET_RATE_LIMIT_MAX_SITES", "9000"))
+# Rate limit tuned so multi-username full scans (up to 5 usernames × 7 passes /
+# 3000 sites = 35 requests / 15000 sites) never self-block, while still capping
+# sustained abuse per IP within the rolling window.
+RATE_LIMIT_MAX_REQUESTS = int(os.environ.get("MAIGRET_RATE_LIMIT_MAX", "45"))
+RATE_LIMIT_MAX_SITES = int(os.environ.get("MAIGRET_RATE_LIMIT_MAX_SITES", "16000"))
 RATE_LIMIT_WINDOW_SEC = int(os.environ.get("MAIGRET_RATE_LIMIT_WINDOW", "300"))
 
 USERNAME_RE = re.compile(r"^[a-zA-Z0-9._-]{2,64}$")
+EMAIL_RE = re.compile(
+    r"(?:mailto:)?([a-zA-Z0-9._%+-]{1,64}@[a-zA-Z0-9.-]{1,253}\.[a-zA-Z]{2,24})",
+    re.IGNORECASE,
+)
+EMAIL_IGNORED_TLDS = frozenset(
+    {
+        "png",
+        "jpg",
+        "jpeg",
+        "gif",
+        "webp",
+        "svg",
+        "ico",
+        "bmp",
+        "css",
+        "js",
+        "mjs",
+        "map",
+        "woff",
+        "woff2",
+        "ttf",
+        "eot",
+        "mp4",
+        "mp3",
+        "wav",
+        "pdf",
+    }
+)
 
 # Fields safe to surface from Maigret public profile parsing
 SAFE_METADATA_KEYS = (
     "fullname",
     "name",
+    "email",
     "bio",
     "location",
     "country",
@@ -127,6 +157,52 @@ def check_rate_limit(client_ip: str, requested_sites: int) -> Tuple[bool, str]:
 
     bucket.append((now, requested_sites))
     return True, ""
+
+
+def extract_public_emails(ids_data: Any) -> List[str]:
+    """
+    Recursively extract public email addresses present in Maigret metadata
+    values (email fields, bios, descriptions, mailto: links, etc.).
+    Never invents or guesses addresses; only returns emails explicitly present.
+    """
+    found: List[str] = []
+    seen: set[str] = set()
+
+    def _walk(value: Any, depth: int = 0) -> None:
+        if value is None or depth > 6:
+            return
+        if isinstance(value, str):
+            for match in EMAIL_RE.finditer(value):
+                candidate = match.group(1).strip().strip(".,;:!?)>\"'")
+                if not candidate or ".." in candidate:
+                    continue
+                local, _, domain = candidate.partition("@")
+                if (
+                    not local
+                    or not domain
+                    or local.startswith(".")
+                    or local.endswith(".")
+                    or domain.startswith(".")
+                    or domain.endswith(".")
+                    or domain.startswith("-")
+                ):
+                    continue
+                tld = domain.rsplit(".", 1)[-1].lower()
+                if tld in EMAIL_IGNORED_TLDS:
+                    continue
+                normalized = candidate.lower()
+                if normalized not in seen:
+                    seen.add(normalized)
+                    found.append(normalized)
+        elif isinstance(value, dict):
+            for v in value.values():
+                _walk(v, depth + 1)
+        elif isinstance(value, (list, tuple, set)):
+            for item in value:
+                _walk(item, depth + 1)
+
+    _walk(ids_data)
+    return found
 
 
 def extract_safe_metadata(ids_data: Any) -> Dict[str, str]:
@@ -287,13 +363,14 @@ async def handle_maigret_search(request: web.Request) -> web.Response:
 
     # Acquire concurrency slot with short wait so we fail fast under load
     try:
-        await asyncio.wait_for(scan_semaphore.acquire(), timeout=5.0)
+        await asyncio.wait_for(scan_semaphore.acquire(), timeout=10.0)
     except asyncio.TimeoutError:
         return web.json_response(
             {
-                "error": "Maigret engine is busy with other scans. Please retry in a few seconds."
+                "error": "Maigret engine is busy with other scans. Please retry in a few seconds.",
+                "retryable": True,
             },
-            status=429,
+            status=503,
         )
 
     started = time.monotonic()
@@ -347,6 +424,7 @@ async def handle_maigret_search(request: web.Request) -> web.Response:
                     "tags": tags[:5],
                     "rank": rank if isinstance(rank, int) else 9999999,
                     "metadata": extract_safe_metadata(ids_data),
+                    "emails": extract_public_emails(ids_data),
                 }
             )
 

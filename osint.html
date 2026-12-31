@@ -148,8 +148,203 @@
         .search-controls {
             display: flex;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             flex-wrap: wrap;
+        }
+
+        .input-hint {
+            font-size: 0.8em;
+            color: rgba(255, 255, 255, 0.55);
+            margin-bottom: 18px;
+            padding-left: 12px;
+        }
+
+        .input-hint code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 1px 6px;
+            border-radius: 6px;
+            color: #93c5fd;
+            font-size: 0.95em;
+        }
+
+        /* --- Public Emails Highlight Panel --- */
+        .emails-panel {
+            display: none;
+            background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), rgba(16, 185, 129, 0.08));
+            border: 1px solid rgba(250, 204, 21, 0.4);
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+
+        .emails-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .emails-panel-title {
+            font-size: 0.98em;
+            font-weight: 800;
+            color: #fde047;
+            letter-spacing: 0.3px;
+        }
+
+        .emails-panel-note {
+            font-size: 0.76em;
+            color: rgba(255, 255, 255, 0.58);
+        }
+
+        .emails-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .email-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(250, 204, 21, 0.22);
+            border-radius: 14px;
+            padding: 10px 14px;
+        }
+
+        .email-item-main {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .email-address {
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            font-size: 0.94em;
+            color: #fef08a;
+            word-break: break-all;
+        }
+
+        .email-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .email-source-chip {
+            font-size: 0.72em;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .copy-email-btn {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(250, 204, 21, 0.45);
+            background: rgba(250, 204, 21, 0.14);
+            color: #fef08a;
+            font-size: 0.78em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .copy-email-btn:hover {
+            background: rgba(250, 204, 21, 0.28);
+            color: #fff;
+        }
+
+        .email-highlight {
+            background: rgba(250, 204, 21, 0.26);
+            color: #fef08a;
+            padding: 1px 5px;
+            border-radius: 6px;
+            font-weight: 700;
+            border: 1px solid rgba(250, 204, 21, 0.4);
+        }
+
+        .card-emails-row {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            font-size: 0.78em;
+        }
+
+        /* --- Username Filter Chips --- */
+        .filter-bar {
+            display: none;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+            margin-bottom: 4px;
+            align-items: center;
+        }
+
+        .filter-chip {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.8em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
+        .filter-chip.active {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            border-color: rgba(96, 165, 250, 0.6);
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        /* --- Username & Coincidence Badges on Cards --- */
+        .card-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .badge-user {
+            font-size: 0.72em;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .badge-coincidence {
+            font-size: 0.68em;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(250, 204, 21, 0.18);
+            color: #fde047;
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            font-weight: 800;
+        }
+
+        .recon-card.coincidence-card {
+            border-color: rgba(250, 204, 21, 0.32);
         }
 
         .search-input-wrapper {
@@ -477,7 +672,7 @@
 
         <div class="search-controls">
             <div class="search-input-wrapper">
-                <input type="text" id="searchInput" class="search-input" placeholder="e.g. johndoe (Exact username)">
+                <input type="text" id="searchInput" class="search-input" placeholder="e.g. itzhell.gc, itzel.guzman.820971">
             </div>
 
             <select id="depthSelector" class="depth-select">
@@ -490,6 +685,10 @@
             <button class="search-btn" id="runBtn" onclick="runHybridAnalysis()">Start Scan</button>
         </div>
 
+        <div id="inputHint" class="input-hint">
+            Separa varios usernames con coma (ej. <code>itzhell.gc, itzel.guzman.820971</code>) · Máx. 5 usernames
+        </div>
+
         <!-- Live Progress Panel -->
         <div id="scanProgress" class="progress-panel">
             <div class="progress-header">
@@ -497,8 +696,10 @@
                 <button type="button" id="stopBtn" class="stop-btn" onclick="stopScan()">⏹ Detener</button>
             </div>
             <div class="progress-stats">
+                <span>Tareas: <strong id="statTasksDone">0</strong> / <span id="statTasksTotal">0</span></span>
                 <span>Sitios revisados: <strong id="statSitesChecked">0</strong> / <span id="statSitesTotal">0</span></span>
                 <span>Perfiles encontrados: <strong id="statFoundCount">0</strong></span>
+                <span>Correos públicos: <strong id="statEmailsCount">0</strong></span>
             </div>
             <div class="progress-bar-track">
                 <div id="progressBarFill" class="progress-bar-fill"></div>
@@ -510,6 +711,18 @@
 
         <!-- Manual Recon Grid -->
         <div id="manualGrid" class="results-grid"></div>
+
+        <!-- Public Emails Highlight Section -->
+        <div id="emailsPanel" class="emails-panel">
+            <div class="emails-panel-header">
+                <span id="emailsPanelTitle" class="emails-panel-title">📧 Correos públicos encontrados</span>
+                <span class="emails-panel-note">Extraídos únicamente de metadatos públicos de Maigret</span>
+            </div>
+            <div id="emailsList" class="emails-list"></div>
+        </div>
+
+        <!-- Quick Username Filter Bar (shown for multi-username searches) -->
+        <div id="usernameFilterBar" class="filter-bar"></div>
 
         <!-- Maigret Live Results Grid -->
         <div id="maigretGrid" class="results-grid"></div>
@@ -528,7 +741,25 @@
     <script>
         const API_URL = 'https://yepzhi-tools.hf.space';
         const USERNAME_RE = /^[a-zA-Z0-9._-]{2,64}$/;
+        const MAX_USERNAMES = 5;
+        const MAX_CONCURRENT_REQUESTS = 2; // Matches backend MAX_CONCURRENT_SCANS=2
         const PRIORITY_SITES = ['instagram', 'facebook', 'twitter', 'x.com', 'linkedin', 'github', 'tiktok', 'youtube', 'pinterest', 'reddit', 'tinder', 'bumble', 'discord', 'telegram', 'whatsapp'];
+
+        const EMAIL_EXTRACT_RE = /(?:mailto:)?([a-zA-Z0-9._%+-]{1,64}@[a-zA-Z0-9.-]{1,253}\.[a-zA-Z]{2,24})/gi;
+        const EMAIL_IGNORED_TLDS = new Set([
+            'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico', 'bmp',
+            'css', 'js', 'mjs', 'map', 'woff', 'woff2', 'ttf', 'eot',
+            'mp4', 'mp3', 'wav', 'pdf'
+        ]);
+
+        // Distinct accent styles for up to 5 simultaneous usernames
+        const USER_CHIP_STYLES = [
+            { bg: 'rgba(56, 189, 248, 0.18)', color: '#7dd3fc', border: 'rgba(56, 189, 248, 0.4)' },
+            { bg: 'rgba(192, 132, 252, 0.18)', color: '#d8b4fe', border: 'rgba(192, 132, 252, 0.4)' },
+            { bg: 'rgba(251, 146, 60, 0.18)', color: '#fdba74', border: 'rgba(251, 146, 60, 0.4)' },
+            { bg: 'rgba(244, 114, 182, 0.18)', color: '#f9a8d4', border: 'rgba(244, 114, 182, 0.4)' },
+            { bg: 'rgba(52, 211, 153, 0.18)', color: '#6ee7b7', border: 'rgba(52, 211, 153, 0.4)' },
+        ];
 
         // Sequential passes covering up to 3000 ranked sites (<=500 per pass to stay within 55s timeout)
         const FULL_SCAN_PASSES = [
@@ -544,7 +775,13 @@
         let currentMode = 'username';
         let isScanning = false;
         let stopRequested = false;
-        let activeController = null;
+        const activeControllers = new Set();
+
+        // Current search state for live re-rendering & filtering
+        let currentUsernames = [];
+        let currentResults = [];
+        let currentScanFinished = false;
+        let activeUsernameFilter = null; // null = Todos
 
         function escapeHtml(value) {
             return String(value ?? '')
@@ -553,6 +790,108 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function isValidPublicEmail(candidate) {
+            const clean = String(candidate || '').trim().replace(/^[("'<\s]+|[.,;:!?)>"'\s]+$/g, '');
+            if (!clean || clean.includes('..')) return null;
+            const atIdx = clean.indexOf('@');
+            if (atIdx <= 0 || atIdx !== clean.lastIndexOf('@')) return null;
+            const local = clean.slice(0, atIdx);
+            const domain = clean.slice(atIdx + 1);
+            if (!local || !domain) return null;
+            if (local.startsWith('.') || local.endsWith('.') || domain.startsWith('.') || domain.endsWith('.') || domain.startsWith('-')) {
+                return null;
+            }
+            const dotIdx = domain.lastIndexOf('.');
+            if (dotIdx <= 0) return null;
+            const tld = domain.slice(dotIdx + 1).toLowerCase();
+            if (EMAIL_IGNORED_TLDS.has(tld)) return null;
+            return clean.toLowerCase();
+        }
+
+        function extractEmailsFromValue(value, outSet, depth = 0) {
+            if (value == null || depth > 5) return;
+            if (typeof value === 'string') {
+                EMAIL_EXTRACT_RE.lastIndex = 0;
+                let match;
+                while ((match = EMAIL_EXTRACT_RE.exec(value)) !== null) {
+                    const normalized = isValidPublicEmail(match[1]);
+                    if (normalized) outSet.add(normalized);
+                }
+            } else if (Array.isArray(value)) {
+                for (const item of value) extractEmailsFromValue(item, outSet, depth + 1);
+            } else if (typeof value === 'object') {
+                for (const v of Object.values(value)) extractEmailsFromValue(v, outSet, depth + 1);
+            }
+        }
+
+        function collectItemEmails(item) {
+            const found = new Set();
+            if (Array.isArray(item.emails)) {
+                for (const e of item.emails) {
+                    const normalized = isValidPublicEmail(e);
+                    if (normalized) found.add(normalized);
+                }
+            }
+            if (item.metadata) {
+                extractEmailsFromValue(item.metadata, found);
+            }
+            return Array.from(found);
+        }
+
+        function highlightEmailsHtml(text) {
+            const raw = String(text ?? '');
+            EMAIL_EXTRACT_RE.lastIndex = 0;
+            let result = '';
+            let lastIdx = 0;
+            let match;
+            while ((match = EMAIL_EXTRACT_RE.exec(raw)) !== null) {
+                const fullMatch = match[0];
+                const candidate = match[1];
+                const normalized = isValidPublicEmail(candidate);
+                const matchStart = match.index;
+                const matchEnd = matchStart + fullMatch.length;
+                if (!normalized) continue;
+
+                result += escapeHtml(raw.slice(lastIdx, matchStart));
+                const prefixLen = fullMatch.length - candidate.length;
+                if (prefixLen > 0) {
+                    result += escapeHtml(fullMatch.slice(0, prefixLen));
+                }
+                result += `<mark class="email-highlight">${escapeHtml(candidate)}</mark>`;
+                lastIdx = matchEnd;
+            }
+            result += escapeHtml(raw.slice(lastIdx));
+            return result;
+        }
+
+        function getUserChipStyle(username) {
+            const idx = currentUsernames.findIndex(u => u.toLowerCase() === String(username || '').toLowerCase());
+            return USER_CHIP_STYLES[(idx >= 0 ? idx : 0) % USER_CHIP_STYLES.length];
+        }
+
+        function parseUsernamesInput(raw) {
+            const tokens = String(raw || '')
+                .split(/[\s,]+/)
+                .map(t => t.trim())
+                .filter(Boolean);
+
+            const valid = [];
+            const invalid = [];
+            const seenLower = new Set();
+
+            for (const token of tokens) {
+                const key = token.toLowerCase();
+                if (seenLower.has(key)) continue;
+                seenLower.add(key);
+                if (USERNAME_RE.test(token)) {
+                    valid.push(token);
+                } else {
+                    invalid.push(token);
+                }
+            }
+            return { valid, invalid };
         }
 
         function setMode(mode) {
@@ -565,18 +904,28 @@
 
             const input = document.getElementById('searchInput');
             const depth = document.getElementById('depthSelector');
+            const hint = document.getElementById('inputHint');
 
             if (mode === 'username') {
-                input.placeholder = "e.g. johndoe (Exact username)";
+                input.placeholder = "e.g. itzhell.gc, itzel.guzman.820971";
                 depth.style.display = 'block';
+                hint.style.display = 'block';
             } else if (mode === 'email') {
                 input.placeholder = "e.g. user@example.com";
                 depth.style.display = 'none';
+                hint.style.display = 'none';
             }
 
             // Clear current results
+            currentUsernames = [];
+            currentResults = [];
+            activeUsernameFilter = null;
             document.getElementById('manualGrid').innerHTML = '';
             document.getElementById('maigretGrid').innerHTML = '';
+            document.getElementById('emailsPanel').style.display = 'none';
+            document.getElementById('emailsList').innerHTML = '';
+            document.getElementById('usernameFilterBar').style.display = 'none';
+            document.getElementById('usernameFilterBar').innerHTML = '';
             document.getElementById('processLog').style.display = 'none';
             document.getElementById('scanProgress').style.display = 'none';
         }
@@ -591,14 +940,28 @@
             logWindow.scrollTop = logWindow.scrollHeight;
         }
 
-        function updateProgressUI({ visible = true, status = '', checked = 0, total = 0, found = 0, percent = 0, showStop = true }) {
+        function updateProgressUI({
+            visible = true,
+            status = '',
+            tasksDone = 0,
+            tasksTotal = 0,
+            checked = 0,
+            total = 0,
+            found = 0,
+            emailsCount = 0,
+            percent = 0,
+            showStop = true
+        }) {
             const panel = document.getElementById('scanProgress');
             panel.style.display = visible ? 'block' : 'none';
             if (!visible) return;
             document.getElementById('progressStatus').textContent = status;
+            document.getElementById('statTasksDone').textContent = String(tasksDone);
+            document.getElementById('statTasksTotal').textContent = String(tasksTotal);
             document.getElementById('statSitesChecked').textContent = String(checked);
             document.getElementById('statSitesTotal').textContent = String(total);
             document.getElementById('statFoundCount').textContent = String(found);
+            document.getElementById('statEmailsCount').textContent = String(emailsCount);
             const clampedPct = Math.max(0, Math.min(100, percent));
             document.getElementById('progressBarFill').style.width = `${clampedPct}%`;
             const stopBtn = document.getElementById('stopBtn');
@@ -610,10 +973,11 @@
             if (!isScanning) return;
             stopRequested = true;
             document.getElementById('stopBtn').disabled = true;
-            log('[Maigret] Deteniendo escaneo a solicitud del usuario...', 'warn');
-            if (activeController) {
-                activeController.abort();
+            log('[Maigret] Deteniendo escaneo y cancelando peticiones activas...', 'warn');
+            for (const controller of activeControllers) {
+                try { controller.abort(); } catch (_) { }
             }
+            activeControllers.clear();
         }
 
         function sortMaigretResults(list) {
@@ -627,72 +991,274 @@
                 if (idxB !== -1) return 1;
                 const rankDiff = (a.rank || 9999999) - (b.rank || 9999999);
                 if (rankDiff !== 0) return rankDiff;
-                return (a.site || '').toLowerCase().localeCompare((b.site || '').toLowerCase());
+                const siteCmp = (a.site || '').toLowerCase().localeCompare((b.site || '').toLowerCase());
+                if (siteCmp !== 0) return siteCmp;
+                return (a.username || '').toLowerCase().localeCompare((b.username || '').toLowerCase());
             });
         }
 
+        function collectDeduplicatedEmails(results) {
+            // Map email -> Map(sourceKey -> { site, username, url })
+            const emailMap = new Map();
+            for (const item of results) {
+                const emails = Array.isArray(item.emails) ? item.emails : [];
+                for (const email of emails) {
+                    if (!emailMap.has(email)) {
+                        emailMap.set(email, new Map());
+                    }
+                    const sourceKey = `${(item.site || '').toLowerCase()}|${(item.username || '').toLowerCase()}`;
+                    emailMap.get(email).set(sourceKey, {
+                        site: item.site || 'Site',
+                        username: item.username || '',
+                        url: item.url || ''
+                    });
+                }
+            }
+            return emailMap;
+        }
+
+        async function copyTextToClipboard(text, btnEl) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                if (btnEl) {
+                    const prev = btnEl.textContent;
+                    btnEl.textContent = 'Copiado ✓';
+                    setTimeout(() => { btnEl.textContent = prev; }, 1400);
+                }
+            } catch (_) {
+                if (btnEl) btnEl.textContent = 'Error';
+            }
+        }
+
+        function renderEmailsPanel(results) {
+            const panel = document.getElementById('emailsPanel');
+            const titleEl = document.getElementById('emailsPanelTitle');
+            const listEl = document.getElementById('emailsList');
+
+            const emailMap = collectDeduplicatedEmails(results);
+            if (emailMap.size === 0) {
+                panel.style.display = 'none';
+                listEl.innerHTML = '';
+                return 0;
+            }
+
+            panel.style.display = 'block';
+            titleEl.textContent = `📧 Correos públicos encontrados (${emailMap.size})`;
+            listEl.innerHTML = '';
+
+            for (const [email, sourcesMap] of emailMap.entries()) {
+                const row = document.createElement('div');
+                row.className = 'email-item';
+
+                const main = document.createElement('div');
+                main.className = 'email-item-main';
+
+                const addr = document.createElement('span');
+                addr.className = 'email-address';
+                addr.textContent = email;
+
+                const sourcesDiv = document.createElement('div');
+                sourcesDiv.className = 'email-sources';
+
+                for (const src of sourcesMap.values()) {
+                    const chip = document.createElement('span');
+                    chip.className = 'email-source-chip';
+                    chip.textContent = `${src.site} · @${src.username}`;
+                    sourcesDiv.appendChild(chip);
+                }
+
+                main.appendChild(addr);
+                main.appendChild(sourcesDiv);
+
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'copy-email-btn';
+                copyBtn.textContent = '📋 Copiar';
+                copyBtn.addEventListener('click', () => copyTextToClipboard(email, copyBtn));
+
+                row.appendChild(main);
+                row.appendChild(copyBtn);
+                listEl.appendChild(row);
+            }
+
+            return emailMap.size;
+        }
+
+        function renderUsernameFilterBar() {
+            const bar = document.getElementById('usernameFilterBar');
+            if (currentUsernames.length <= 1) {
+                bar.style.display = 'none';
+                bar.innerHTML = '';
+                return;
+            }
+
+            bar.style.display = 'flex';
+            bar.innerHTML = '';
+
+            const countsByUser = new Map();
+            for (const u of currentUsernames) countsByUser.set(u.toLowerCase(), 0);
+            for (const r of currentResults) {
+                const key = (r.username || '').toLowerCase();
+                countsByUser.set(key, (countsByUser.get(key) || 0) + 1);
+            }
+
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            allBtn.className = `filter-chip${activeUsernameFilter === null ? ' active' : ''}`;
+            allBtn.textContent = `Todos (${currentResults.length})`;
+            allBtn.addEventListener('click', () => {
+                activeUsernameFilter = null;
+                renderUsernameFilterBar();
+                renderMaigretGrid(currentResults, currentScanFinished);
+            });
+            bar.appendChild(allBtn);
+
+            for (const u of currentUsernames) {
+                const count = countsByUser.get(u.toLowerCase()) || 0;
+                const isActive = activeUsernameFilter !== null && activeUsernameFilter.toLowerCase() === u.toLowerCase();
+                const chipStyle = getUserChipStyle(u);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `filter-chip${isActive ? ' active' : ''}`;
+                if (!isActive) {
+                    btn.style.borderColor = chipStyle.border;
+                    btn.style.color = chipStyle.color;
+                }
+                btn.textContent = `@${u} (${count})`;
+                btn.addEventListener('click', () => {
+                    activeUsernameFilter = u;
+                    renderUsernameFilterBar();
+                    renderMaigretGrid(currentResults, currentScanFinished);
+                });
+                bar.appendChild(btn);
+            }
+        }
+
+        function computeSiteCoincidences(results) {
+            const siteUsers = new Map();
+            for (const r of results) {
+                const siteKey = (r.site || '').trim().toLowerCase();
+                if (!siteKey) continue;
+                if (!siteUsers.has(siteKey)) siteUsers.set(siteKey, new Set());
+                siteUsers.get(siteKey).add((r.username || '').toLowerCase());
+            }
+            return siteUsers;
+        }
+
         function renderMaigretGrid(results, isFinished) {
+            currentResults = results;
+            currentScanFinished = isFinished;
+
+            renderEmailsPanel(results);
+            renderUsernameFilterBar();
+
             const grid = document.getElementById('maigretGrid');
             grid.innerHTML = '';
 
-            const suffix = isFinished ? '' : ' — en vivo...';
-            addSeparator(grid, `🕵️ Maigret Matches (${results.length})${suffix}`);
+            const siteUsersMap = computeSiteCoincidences(results);
+            const filtered = activeUsernameFilter
+                ? results.filter(r => (r.username || '').toLowerCase() === activeUsernameFilter.toLowerCase())
+                : results;
 
-            if (results.length === 0) {
+            const filterLabel = activeUsernameFilter ? ` · filtro @${activeUsernameFilter}` : '';
+            const suffix = isFinished ? '' : ' — en vivo...';
+            addSeparator(grid, `🕵️ Maigret Matches (${filtered.length}${activeUsernameFilter ? ` / ${results.length}` : ''})${filterLabel}${suffix}`);
+
+            if (filtered.length === 0) {
                 if (isFinished) {
                     const empty = document.createElement('div');
                     empty.style.cssText = 'grid-column:1/-1; text-align:center; padding:16px; color:#fff; opacity:0.5;';
-                    empty.textContent = 'No claimed profiles found by Maigret in this scope.';
+                    empty.textContent = activeUsernameFilter
+                        ? `No se encontraron perfiles para @${activeUsernameFilter} en este alcance.`
+                        : 'No claimed profiles found by Maigret in this scope.';
                     grid.appendChild(empty);
                 }
                 return;
             }
 
-            results.forEach(r => addMaigretResultCard(grid, r));
+            filtered.forEach(r => {
+                const siteKey = (r.site || '').trim().toLowerCase();
+                const matchCount = siteKey && siteUsersMap.has(siteKey) ? siteUsersMap.get(siteKey).size : 1;
+                addMaigretResultCard(grid, r, matchCount);
+            });
         }
 
         async function runHybridAnalysis() {
             if (isScanning) return;
 
-            const query = document.getElementById('searchInput').value.trim();
+            const rawQuery = document.getElementById('searchInput').value.trim();
             const btn = document.getElementById('runBtn');
             const manualGrid = document.getElementById('manualGrid');
             const maigretGrid = document.getElementById('maigretGrid');
 
-            if (!query) { alert("Please enter a target."); return; }
+            if (!rawQuery) { alert("Please enter a target."); return; }
 
             // Reset UI
             manualGrid.innerHTML = '';
             maigretGrid.innerHTML = '';
+            document.getElementById('emailsPanel').style.display = 'none';
+            document.getElementById('emailsList').innerHTML = '';
+            document.getElementById('usernameFilterBar').style.display = 'none';
+            document.getElementById('usernameFilterBar').innerHTML = '';
             document.getElementById('processLog').innerHTML = '';
             document.getElementById('scanProgress').style.display = 'none';
+            currentResults = [];
+            activeUsernameFilter = null;
 
-            // 1. Render Manual Tools IMMEDIATELY
-            renderManualSection(query, manualGrid);
-
-            // 2. Start Maigret Backend Scan for usernames
+            // Email mode: Manual tools only
             if (currentMode !== 'username') {
+                renderManualSection([rawQuery], manualGrid);
                 log("Automated Maigret scan is only available for Usernames. Use manual verification tools above.", 'info');
                 return;
             }
 
-            if (!USERNAME_RE.test(query)) {
-                log("Invalid username format (use 2-64 chars: letters, numbers, '.', '_' or '-').", 'error');
+            const { valid, invalid } = parseUsernamesInput(rawQuery);
+
+            if (invalid.length > 0) {
+                log(`Username(s) inválidos: ${invalid.join(', ')}. Usa 2–64 caracteres: letras, números, '.', '_' o '-'.`, 'error');
                 return;
             }
 
+            if (valid.length === 0) {
+                log("Ingresa al menos un username válido.", 'error');
+                return;
+            }
+
+            if (valid.length > MAX_USERNAMES) {
+                log(`Máximo ${MAX_USERNAMES} usernames por búsqueda (ingresaste ${valid.length}). Reduce la lista e intenta de nuevo.`, 'error');
+                return;
+            }
+
+            currentUsernames = valid;
+
+            // 1. Render Manual Tools IMMEDIATELY
+            renderManualSection(valid, manualGrid);
+
+            // 2. Start Maigret Backend Scan for all usernames
             isScanning = true;
             stopRequested = false;
             btn.disabled = true;
             btn.innerText = "Scanning...";
 
             try {
-                await runMaigretScan(query);
+                await runMaigretMultiScan(valid);
             } catch (e) {
                 log(`Maigret Error: ${e.message}`, 'error');
             } finally {
                 isScanning = false;
-                activeController = null;
+                activeControllers.clear();
                 btn.disabled = false;
                 btn.innerText = "Start Scan";
             }
@@ -726,16 +1292,37 @@
             }
 
             if (!res.ok) {
-                const err = new Error(data.error || `Maigret request failed (${res.status})`);
+                const msg = data.error || `Maigret request failed (${res.status})`;
+                const err = new Error(msg);
                 err.status = res.status;
-                if (res.status === 429) err.rateLimited = true;
+                const isBusy = res.status === 503 || Boolean(data.retryable) || /busy/i.test(msg);
+                if (isBusy) {
+                    err.retryable = true;
+                } else if (res.status === 429) {
+                    err.rateLimited = true;
+                }
                 throw err;
             }
 
             return data;
         }
 
-        async function runMaigretScan(query) {
+        function sleepAbortable(ms, signal) {
+            return new Promise((resolve, reject) => {
+                if (signal && signal.aborted) {
+                    return reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }));
+                }
+                const timer = setTimeout(resolve, ms);
+                if (signal) {
+                    signal.addEventListener('abort', () => {
+                        clearTimeout(timer);
+                        reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }));
+                    }, { once: true });
+                }
+            });
+        }
+
+        async function runMaigretMultiScan(usernames) {
             const depthVal = document.getElementById('depthSelector').value;
             const passes = depthVal === 'full'
                 ? FULL_SCAN_PASSES
@@ -745,146 +1332,233 @@
                     label: `1–${Math.min(500, Math.max(10, parseInt(depthVal, 10) || 100))}`
                 }];
 
-            const totalPlannedSites = passes.reduce((acc, p) => acc + p.limit, 0);
-            const totalPasses = passes.length;
+            // Build interleaved task queue (pass-by-pass across all usernames)
+            // so all usernames return initial top sites immediately.
+            const tasks = [];
+            for (let pIdx = 0; pIdx < passes.length; pIdx++) {
+                const pass = passes[pIdx];
+                for (const username of usernames) {
+                    tasks.push({
+                        username,
+                        passNum: pIdx + 1,
+                        totalPassesForUser: passes.length,
+                        offset: pass.offset,
+                        limit: pass.limit,
+                        label: pass.label,
+                    });
+                }
+            }
 
-            const seenSites = new Set();
-            const seenUrls = new Set();
+            const totalTasks = tasks.length;
+            let totalPlannedSites = tasks.reduce((acc, t) => acc + t.limit, 0);
+
+            const seenKeys = new Set(); // Deduplicate per (username, site) and (username, url)
             const accumulated = [];
+            const exhaustedUsers = new Set();
             let totalChecked = 0;
-            let completedPasses = 0;
-            let failedPasses = 0;
+            let completedTasks = 0;
+            let failedTasks = 0;
+            let fatalAbort = false;
 
-            updateProgressUI({
-                visible: true,
-                status: totalPasses > 1
-                    ? `Pasada 1 de ${totalPasses} (sitios ${passes[0].label})...`
-                    : `Escaneando Top ${totalPlannedSites} sitios...`,
-                checked: 0,
-                total: totalPlannedSites,
-                found: 0,
-                percent: 2,
-                showStop: true
-            });
+            const workerCount = Math.min(MAX_CONCURRENT_REQUESTS, totalTasks);
+            let nextTaskIdx = 0;
 
-            log(
-                totalPasses > 1
-                    ? `[Maigret] Iniciando escaneo completo para "${query}" en ${totalPasses} pasadas (~${totalPlannedSites} sitios)...`
-                    : `[Maigret] Scanning public profiles for "${query}" (Top ${totalPlannedSites} sites)...`
-            );
+            function getEmailsCount() {
+                return collectDeduplicatedEmails(accumulated).size;
+            }
 
-            for (let i = 0; i < totalPasses; i++) {
-                if (stopRequested) break;
-
-                const pass = passes[i];
-                const passNum = i + 1;
-
+            function refreshProgress(statusText, showStop = true) {
+                const pct = totalPlannedSites > 0
+                    ? Math.round((totalChecked / totalPlannedSites) * 100)
+                    : Math.round((completedTasks / Math.max(1, totalTasks)) * 100);
                 updateProgressUI({
                     visible: true,
-                    status: totalPasses > 1
-                        ? `Pasada ${passNum} de ${totalPasses} (sitios ${pass.label})...`
-                        : `Escaneando Top ${pass.limit} sitios...`,
+                    status: statusText,
+                    tasksDone: completedTasks,
+                    tasksTotal: totalTasks,
                     checked: totalChecked,
                     total: totalPlannedSites,
                     found: accumulated.length,
-                    percent: Math.max(2, Math.round((totalChecked / totalPlannedSites) * 100)),
-                    showStop: true
+                    emailsCount: getEmailsCount(),
+                    percent: Math.max(completedTasks > 0 ? pct : 2, pct),
+                    showStop
                 });
+            }
 
-                activeController = new AbortController();
+            refreshProgress(
+                usernames.length > 1
+                    ? `Escaneando ${usernames.length} usernames (${workerCount} en paralelo)...`
+                    : (passes.length > 1
+                        ? `Pasada 1 de ${passes.length} (sitios ${passes[0].label})...`
+                        : `Escaneando Top ${passes[0].limit} sitios...`),
+                true
+            );
 
-                try {
-                    const data = await fetchMaigretPass(query, pass.offset, pass.limit, activeController.signal);
-                    const batchResults = Array.isArray(data.results) ? data.results : [];
-                    const checkedNow = Number(data.sites_checked) || pass.limit;
-                    totalChecked += checkedNow;
-                    completedPasses += 1;
+            log(
+                `[Maigret] Iniciando escaneo para ${usernames.length} username(s): ${usernames.map(u => '@' + u).join(', ')} ` +
+                `(${totalTasks} tarea(s), máx. ${workerCount} concurrentes, ~${totalPlannedSites} sitios totales)...`
+            );
 
-                    let addedCount = 0;
-                    for (const item of batchResults) {
-                        const siteKey = (item.site || '').trim().toLowerCase();
-                        const urlKey = (item.url || '').trim().toLowerCase().replace(/\/+$/, '');
-                        if (!siteKey && !urlKey) continue;
-                        if ((siteKey && seenSites.has(siteKey)) || (urlKey && seenUrls.has(urlKey))) {
-                            continue;
+            async function worker() {
+                while (!stopRequested && !fatalAbort) {
+                    const myIdx = nextTaskIdx++;
+                    if (myIdx >= tasks.length) break;
+
+                    const task = tasks[myIdx];
+                    const userKey = task.username.toLowerCase();
+
+                    if (exhaustedUsers.has(userKey)) {
+                        completedTasks += 1;
+                        totalPlannedSites = Math.max(totalChecked, totalPlannedSites - task.limit);
+                        refreshProgress(
+                            `En progreso (${completedTasks}/${totalTasks} tareas)...`,
+                            true
+                        );
+                        continue;
+                    }
+
+                    const controller = new AbortController();
+                    activeControllers.add(controller);
+
+                    try {
+                        let data = null;
+                        const maxRetries = 2;
+                        for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                            try {
+                                data = await fetchMaigretPass(task.username, task.offset, task.limit, controller.signal);
+                                break;
+                            } catch (retryErr) {
+                                if (retryErr && retryErr.retryable && attempt < maxRetries && !stopRequested) {
+                                    const delayMs = 3000 * (attempt + 1);
+                                    log(
+                                        `[Maigret] Motor ocupado en @${task.username} pasada ${task.passNum}/${task.totalPassesForUser}; reintentando en ${delayMs / 1000}s...`,
+                                        'warn'
+                                    );
+                                    await sleepAbortable(delayMs, controller.signal);
+                                    continue;
+                                }
+                                throw retryErr;
+                            }
                         }
-                        if (siteKey) seenSites.add(siteKey);
-                        if (urlKey) seenUrls.add(urlKey);
-                        accumulated.push(item);
-                        addedCount += 1;
-                    }
+                        const batchResults = Array.isArray(data.results) ? data.results : [];
+                        const checkedNow = Number(data.sites_checked) || task.limit;
+                        totalChecked += checkedNow;
+                        completedTasks += 1;
 
-                    sortMaigretResults(accumulated);
-                    renderMaigretGrid(accumulated, false);
+                        let addedCount = 0;
+                        let emailsAddedInBatch = 0;
+                        for (const rawItem of batchResults) {
+                            const siteKey = (rawItem.site || '').trim().toLowerCase();
+                            const urlKey = (rawItem.url || '').trim().toLowerCase().replace(/\/+$/, '');
+                            if (!siteKey && !urlKey) continue;
 
-                    const truncNote = data.truncated ? ' (parcial: timeout 55s)' : '';
-                    log(
-                        `[Maigret v${data.version || '?'}] Pasada ${passNum}/${totalPasses} (${pass.label}): +${addedCount} perfiles (${accumulated.length} acumulados) en ${data.elapsed_seconds ?? '?'}s (${checkedNow} sitios)${truncNote}.`,
-                        'success'
-                    );
+                            const userSiteKey = siteKey ? `${userKey}|s|${siteKey}` : '';
+                            const userUrlKey = urlKey ? `${userKey}|u|${urlKey}` : '';
+                            if ((userSiteKey && seenKeys.has(userSiteKey)) || (userUrlKey && seenKeys.has(userUrlKey))) {
+                                continue;
+                            }
+                            if (userSiteKey) seenKeys.add(userSiteKey);
+                            if (userUrlKey) seenKeys.add(userUrlKey);
 
-                    updateProgressUI({
-                        visible: true,
-                        status: passNum < totalPasses
-                            ? `Pasada ${passNum} de ${totalPasses} lista. Continuando...`
-                            : `Escaneo completado (${totalPasses}/${totalPasses} pasadas)`,
-                        checked: totalChecked,
-                        total: totalPlannedSites,
-                        found: accumulated.length,
-                        percent: Math.round((totalChecked / totalPlannedSites) * 100),
-                        showStop: passNum < totalPasses
-                    });
+                            const enriched = {
+                                ...rawItem,
+                                username: data.username || task.username,
+                                emails: collectItemEmails(rawItem),
+                            };
+                            if (enriched.emails.length > 0) emailsAddedInBatch += enriched.emails.length;
+                            accumulated.push(enriched);
+                            addedCount += 1;
+                        }
 
-                    if (data.has_more === false) {
-                        break;
-                    }
-                } catch (err) {
-                    if (err && err.name === 'AbortError') {
-                        log(`[Maigret] Escaneo detenido en pasada ${passNum}/${totalPasses}. Se conservan ${accumulated.length} perfiles.`, 'warn');
-                        break;
-                    }
-                    failedPasses += 1;
-                    log(`[Maigret] Error en pasada ${passNum}/${totalPasses} (${pass.label}): ${err.message}. Se conservan ${accumulated.length} perfiles previos.`, 'error');
-                    if (err && (err.fatal || err.rateLimited)) {
-                        break;
+                        sortMaigretResults(accumulated);
+                        renderMaigretGrid(accumulated, false);
+
+                        const truncNote = data.truncated ? ' (parcial: timeout 55s)' : '';
+                        const emailNote = emailsAddedInBatch > 0 ? ` · 📧 ${emailsAddedInBatch} correo(s)` : '';
+                        log(
+                            `[Maigret v${data.version || '?'}] @${task.username} pasada ${task.passNum}/${task.totalPassesForUser} (${task.label}): ` +
+                            `+${addedCount} perfiles (${accumulated.length} total) en ${data.elapsed_seconds ?? '?'}s (${checkedNow} sitios)${emailNote}${truncNote}.`,
+                            'success'
+                        );
+
+                        if (data.has_more === false) {
+                            exhaustedUsers.add(userKey);
+                        }
+
+                        refreshProgress(
+                            completedTasks < totalTasks
+                                ? `Escaneando ${usernames.length > 1 ? usernames.length + ' usernames' : '@' + task.username} (${completedTasks}/${totalTasks} tareas)...`
+                                : `Escaneo completado (${completedTasks}/${totalTasks} tareas)`,
+                            completedTasks < totalTasks
+                        );
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') {
+                            break;
+                        }
+                        failedTasks += 1;
+                        log(
+                            `[Maigret] Error en @${task.username} pasada ${task.passNum}/${task.totalPassesForUser} (${task.label}): ${err.message}. Se conservan ${accumulated.length} perfiles.`,
+                            'error'
+                        );
+                        if (err && (err.fatal || err.rateLimited)) {
+                            fatalAbort = true;
+                            for (const c of activeControllers) {
+                                if (c !== controller) {
+                                    try { c.abort(); } catch (_) { }
+                                }
+                            }
+                            break;
+                        }
+                    } finally {
+                        activeControllers.delete(controller);
                     }
                 }
             }
 
+            await Promise.all(Array.from({ length: workerCount }, () => worker()));
+
             renderMaigretGrid(accumulated, true);
 
-            let finalStatus = `Escaneo completado (${completedPasses}/${totalPasses} pasadas)`;
+            let finalStatus = `Escaneo completado (${completedTasks}/${totalTasks} tareas)`;
             if (stopRequested) {
-                finalStatus = `Escaneo detenido (${completedPasses}/${totalPasses} pasadas completadas)`;
-            } else if (failedPasses > 0) {
-                finalStatus = `Finalizado con ${failedPasses} pasada(s) con error (${completedPasses}/${totalPasses} OK)`;
+                finalStatus = `Escaneo detenido (${completedTasks}/${totalTasks} tareas completadas)`;
+                log(`[Maigret] Escaneo detenido. Se conservan ${accumulated.length} perfiles encontrados.`, 'warn');
+            } else if (failedTasks > 0) {
+                finalStatus = `Finalizado con ${failedTasks} tarea(s) con error (${completedTasks}/${totalTasks} OK)`;
             }
 
             updateProgressUI({
                 visible: true,
                 status: finalStatus,
+                tasksDone: completedTasks,
+                tasksTotal: totalTasks,
                 checked: totalChecked,
                 total: totalPlannedSites,
                 found: accumulated.length,
+                emailsCount: getEmailsCount(),
                 percent: stopRequested
-                    ? Math.round((totalChecked / totalPlannedSites) * 100)
+                    ? Math.round((completedTasks / Math.max(1, totalTasks)) * 100)
                     : 100,
                 showStop: false
             });
         }
 
-        function renderManualSection(q, container) {
+        function renderManualSection(targets, container) {
             addSeparator(container, `⚡ Active Recon Tools (Manual Verify)`);
-            const encoded = encodeURIComponent(q);
+            const list = Array.isArray(targets) ? targets : [targets];
+            const primary = list[0] || '';
+            const encodedPrimary = encodeURIComponent(primary);
 
             if (currentMode === 'username') {
-                addCard(container, "Google Dorks", "Advanced Search", `https://www.google.com/search?q=site:instagram.com+OR+site:twitter.com+OR+site:facebook.com+OR+site:linkedin.com+"${encoded}"`, 'manual');
-                addCard(container, "WhatsMyName.app", "Deep Check", `https://whatsmyname.app/?q=${encoded}`, 'manual');
+                const dorkTerms = list.map(u => `"${encodeURIComponent(u)}"`).join('+OR+');
+                const dorkDesc = list.length > 1 ? `Combined Search (${list.length} usernames)` : 'Advanced Search';
+                addCard(container, "Google Dorks", dorkDesc, `https://www.google.com/search?q=site:instagram.com+OR+site:twitter.com+OR+site:facebook.com+OR+site:linkedin.com+(${dorkTerms})`, 'manual');
+                addCard(container, "WhatsMyName.app", list.length > 1 ? `Deep Check (@${primary})` : "Deep Check", `https://whatsmyname.app/?q=${encodedPrimary}`, 'manual');
                 addCard(container, "Epieos Email", "If you find an email", `https://epieos.com/`, 'manual');
             } else {
-                addCard(container, "Epieos", "Deep Email Scan", `https://epieos.com/?q=${encoded}`, 'manual');
-                addCard(container, "HaveIBeenPwned", "Breach Check", `https://haveibeenpwned.com/account/${encoded}`, 'manual');
-                addCard(container, "Google Search", "Public Mentions", `https://www.google.com/search?q="${encoded}"`, 'manual');
+                addCard(container, "Epieos", "Deep Email Scan", `https://epieos.com/?q=${encodedPrimary}`, 'manual');
+                addCard(container, "HaveIBeenPwned", "Breach Check", `https://haveibeenpwned.com/account/${encodedPrimary}`, 'manual');
+                addCard(container, "Google Search", "Public Mentions", `https://www.google.com/search?q="${encodedPrimary}"`, 'manual');
             }
         }
 
@@ -912,27 +1586,47 @@
             container.appendChild(a);
         }
 
-        function addMaigretResultCard(container, r) {
+        function addMaigretResultCard(container, r, siteMatchCount = 1) {
             const link = r.url || '#';
             const siteName = r.site || 'Site';
+            const username = r.username || '';
             const meta = r.metadata || {};
             const tags = Array.isArray(r.tags) ? r.tags : [];
+            const emails = Array.isArray(r.emails) ? r.emails : [];
+            const chipStyle = getUserChipStyle(username);
 
             const metaParts = [];
             if (meta.fullname || meta.name) metaParts.push(meta.fullname || meta.name);
             if (meta.location || meta.country) metaParts.push(meta.location || meta.country);
+            if (meta.email) metaParts.push(meta.email);
             if (meta.bio) metaParts.push(meta.bio);
 
-            const metaHtml = metaParts.length
-                ? `<div class="recon-meta">${escapeHtml(metaParts.join(' · '))}</div>`
+            const joinedMeta = metaParts.join(' · ');
+            const metaHtml = joinedMeta
+                ? `<div class="recon-meta">${highlightEmailsHtml(joinedMeta)}</div>`
+                : '';
+
+            // Show explicit highlighted email pills if any email wasn't already visible in metaParts
+            const joinedMetaLower = joinedMeta.toLowerCase();
+            const extraEmails = emails.filter(e => !joinedMetaLower.includes(e.toLowerCase()));
+            const cardEmailsHtml = extraEmails.length
+                ? `<div class="card-emails-row"><span>📧</span>${extraEmails.map(e => `<mark class="email-highlight">${escapeHtml(e)}</mark>`).join('')}</div>`
                 : '';
 
             const tagsHtml = tags.length
                 ? `<div class="recon-tags">${tags.map(t => `<span class="recon-tag">${escapeHtml(t)}</span>`).join('')}</div>`
                 : '';
 
+            const coincidenceHtml = siteMatchCount > 1
+                ? `<span class="badge-coincidence">⚡ Coincidencia (${siteMatchCount})</span>`
+                : '';
+
+            const userBadgeHtml = username
+                ? `<span class="badge-user" style="background:${chipStyle.bg}; color:${chipStyle.color}; border:1px solid ${chipStyle.border};">@${escapeHtml(username)}</span>`
+                : '';
+
             const a = document.createElement('a');
-            a.className = 'recon-card';
+            a.className = `recon-card${siteMatchCount > 1 ? ' coincidence-card' : ''}`;
             a.href = link;
             a.target = '_blank';
             a.rel = 'noopener noreferrer';
@@ -942,11 +1636,16 @@
                     <span>${escapeHtml(siteName)}</span>
                     <span class="badge badge-maigret">MAIGRET</span>
                 </div>
+                <div class="card-badges">
+                    ${userBadgeHtml}
+                    ${coincidenceHtml}
+                </div>
                 <div class="recon-desc" style="display:flex; justify-content:space-between; align-items:center;">
                     <span>Public Profile Claimed</span>
                     <span style="color:#34d399; font-weight:bold; font-size:0.9em;">Open ↗</span>
                 </div>
                 ${metaHtml}
+                ${cardEmailsHtml}
                 ${tagsHtml}
             `;
             container.appendChild(a);
